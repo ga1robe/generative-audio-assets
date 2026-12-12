@@ -1,183 +1,192 @@
-# Dzwiek i muzyka generatywna -- gotowe assety i automatyzacja
+# Generative Audio and Music Assets
 
-Gotowe pakiety generatywnych assetow audio dla tworcow gier, wideo i projektow interaktywnych. Zawieraja petle 33 s (Explorer, Battle, Ambient), pliki MIDI, wizualizacje i skrypty wspierajace produkcje.
+Ready-to-use generative audio assets for game, video, and interactive media creators. The collection includes sound loops longer than 150 seconds, MIDI files, visualizations, project files, and automation scripts for Explorer, Battle, and Ambient scenes.
 
-Materialy powstaja w dwuetapowym procesie: [audio-automation-toolkit](https://github.com/ga1robe/audio-automation-toolkit) analizuje audio, rozdziela je na 6 sciezek przy uzyciu Demucs, wyciaga metadane, konwertuje sciezki do MIDI i transkrybuje wokale. To repozytorium wykorzystuje te materialy do przygotowania i pakowania gotowych assetow.
+The assets are produced through a two-stage workflow: [audio-automation-toolkit](https://github.com/ga1robe/audio-automation-toolkit) analyzes source audio, separates it into six stems with Demucs, extracts metadata, converts stems to MIDI, and transcribes vocals. This repository packages and presents the resulting materials as ready-to-use asset packs.
 
-| Parametr | Wartosc |
+| Parameter | Value |
 | --- | --- |
-| Dlugosc petli | 33 s |
-| Typy scen | Explorer / Battle / Ambient |
-| Narzedzi w pipeline | 7 |
-| Licencja kodu | MIT (tylko kod i skrypty) |
-| Licencja assetow | Oddzielna licencja komercyjna |
+| Loop length | More than 150 seconds |
+| Scene types | Explorer / Battle / Ambient |
+| Main pipeline tools | Docker, Demucs, Basic Pitch, Whisper/faster-whisper, LMMS, Astrofox, ffmpeg |
+| Code license | MIT (code and scripts only) |
+| Asset license | Separate commercial license |
 
-> Repozytorium: <https://github.com/ga1robe/generative-audio-assets>
+> Repository: <https://github.com/ga1robe/generative-audio-assets>
 
 ---
 
-## Spis tresci
+## Table of Contents
 
-1. [Assety muzyczne](#assety-muzyczne)
-2. [Pipeline techniczny](#pipeline-techniczny)
-3. [Integracje](#integracje)
-4. [O mnie](#o-mnie)
-5. [Pakiety](#pakiety)
+1. [Audio Assets](#audio-assets)
+2. [Technical Pipeline](#technical-pipeline)
+3. [Integrations](#integrations)
+4. [About Me](#about-me)
+5. [Packages](#packages)
 6. [FAQ](#faq)
-7. [Uruchomienie lokalne](#uruchomienie-lokalne)
-8. [Licencja](#licencja)
+7. [Local Setup](#local-setup)
+8. [License](#license)
 
 ---
 
-## Assety muzyczne
+## Audio Assets
 
-Kazdy asset to petla audio o dlugosci **33 sekund**, zoptymalizowana do loopowania. Trzy typy scen:
+Each asset is a generated audio loop longer than 150 seconds and prepared for reuse in interactive projects. The available scene types are:
 
-| Scena | Charakter | Zastosowanie |
+| Scene | Character | Use cases |
 | --- | --- | --- |
-| **Explorer** | Spokojne tempo, melodyczne | Eksploracja, menu, dialogi |
-| **Battle** | Dynamiczne, intensywne | Walka, akcja, sceny napieciowe |
-| **Ambient** | Atmosferyczne, otoczeniowe | Tlo, cutscenki, ekrany ladowania |
+| **Explorer** | Calm, melodic, spacious | Exploration, menus, dialogue |
+| **Battle** | Dynamic and energetic | Combat, action, tense scenes |
+| **Ambient** | Atmospheric and immersive | Background, cutscenes, loading screens |
 
-Formaty wyjsciowe:
+Output formats:
 
 - Audio: MP3 (320 kbps), WAV (44.1 kHz / 16-bit)
-- MIDI: dla kazdej sciezki (do dalszej edycji)
-- Video: MP4 (1080p, H.264) z wizualizacja
-- Projekt: LMMS (.mmpz)
-- Grafika: PNG (przezroczyste tlo)
+- MIDI: individual stem files for further editing
+- Video: MP4 (1080p, H.264) with a visualization
+- Project: LMMS (.mmpz)
+- Graphics: PNG, including transparent-background assets
 
 ---
 
-## Pipeline techniczny
+## Technical Pipeline
 
-7 etapow od promptu AI do gotowego assetu audio/video:
+The generation and preparation workflow is:
 
+```text
+flowmusic.app --> Demucs --> ASR --> Basic Pitch --> LMMS --> Astrofox --> ffmpeg --> Python automation
 ```
-UDIO --> Vocal Remover --> Basic Pitch --> LMMS --> Astrofox --> ffmpeg --> Python scripts
- (1)        (2)              (3)          (4)        (5)        (6)          (7)
-```
 
-### Etapy szczegolowo
+### Pipeline stages
 
-| # | Narzedzie | Rola | Opis |
+| # | Tool | Role | Description |
 | --- | --- | --- | --- |
-| 1 | **UDIO** | Generacja | Generacja surowego audio AI na podstawie promptu tekstowego |
-| 2 | **Vocal Remover** | Separacja | Izolacja instrumentalnej sciezki, usuwanie wokali |
-| 3 | **Basic Pitch** | Analiza | Konwersja audio do MIDI z detekcja nut i tempa |
-| 4 | **LMMS** | Produkcja | Aranzacja MIDI, layering instrumentow, miksowanie |
-| 5 | **Astrofox** | Wizualizacja | Generowanie wizualizacji audio (spektrogramy, waveformy) |
-| 6 | **ffmpeg** | Encoding | Laczenie audio z video, konwersja formatow, batch export |
-| 7 | **Python scripts** | Automatyzacja | Automatyzacja calego pipeline, batch processing, metadane |
+| 1 | **[flowmusic.app](https://www.flowmusic.app/)** | Generation | Generate source music from text prompts |
+| 2 | **Demucs** | Stem separation | Split source audio into six stems: vocals, drums, bass, guitar, piano, and other |
+| 3 | **ASR** | Speech recognition | Extract and transcribe vocals with Whisper/faster-whisper or a compatible transcription module |
+| 4 | **Basic Pitch** | Audio-to-MIDI | Convert melodic stems to MIDI; use heuristics for drums and bass |
+| 5 | **LMMS** | Production | Arrange MIDI, layer instruments, and prepare mixes |
+| 6 | **Astrofox** | Visualization | Generate audio visualizations and spectrograms |
+| 7 | **ffmpeg** | Encoding | Combine audio and video and convert formats |
+| 8 | **Docker and Python** | Automation | Run the pipeline in isolated environments and automate batch processing |
 
-### Kategorie narzedzi
+### Tool categories
 
-- **Generacja AI** -- UDIO (audio gen), Vocal Remover (izolacja)
-- **Analiza i produkcja** -- Basic Pitch (audio-to-MIDI), LMMS (DAW open source)
-- **Wizualizacja i encoding** -- Astrofox (visualizer), ffmpeg (media toolkit)
-- **Automatyzacja** -- Python (orchestrator), Bash + htop (monitoring)
+- **Generation:** [flowmusic.app](https://www.flowmusic.app/) for source audio
+- **Analysis and production:** Demucs, Basic Pitch, LMMS, and ASR
+- **Visualization and encoding:** Astrofox and ffmpeg
+- **Automation:** Python scripts and Docker containers
 
-Skrypty Python automatyzuja kolejne etapy, dzieki czemu proces od promptu do gotowego assetu jest powtarzalny i skalowalny.
-
----
-
-## Integracje
-
-Trzy systemy wspolpracuja w jednym workflow:
-
-### Notion -- baza wiedzy
-
-Centralna baza wiedzy projektu: dokumentacja pipeline, notatki z eksperymentow, szablony promptow UDIO i referencje techniczne. Zintegrowana z reszta systemu przez API.
-
-### Google Sheets -- tracking assetow
-
-Sledzenie statusu kazdego assetu: nazwa pliku, typ sceny (Explorer / Battle / Ambient), etap pipeline, format wyjsciowy i data ostatniej modyfikacji. Automatyczne aktualizacje z poziomu skryptow.
-
-### Discord via Zapier MCP -- alerty
-
-Automatyczne powiadomienia Discord przy kluczowych zdarzeniach: zakonczenie renderowania, bledy w pipeline, nowe assety gotowe do review. Konfigurowane przez Zapier MCP.
-
-### Przeplyw danych
-
-```
-Python scripts --> Google Sheets --> Zapier MCP --> Discord
-                                                      |
-                      Notion (dokumentacja + prompty) -+
-```
+The complete technical implementation is documented in [ga1robe/audio-automation-toolkit](https://github.com/ga1robe/audio-automation-toolkit). It can process long recordings in chunks, generate a consolidated `manifest.json`, and run Docker workloads across separate base, TensorFlow, and ASR environments.
 
 ---
 
-## O mnie
+## Integrations
 
-Muzyk, terapeuta i entuzjasta narzedzi AI w srednim wieku.
+The integration design is still being considered. The intended workflow is based on a generated `manifest.json` as the central asset record, with optional tracking and notifications around it.
 
-Jestem introwertykiem **ISTP-A (Wirtuoz)** w srednim wieku, ktory laczy pasje do muzyki z fascynacja narzediami AI. Na co dzien pracuje jako terapeuta, a w wolnym czasie eksploruje mozliwosci generatywnego audio i automatyzacji workflow. Moje podejscie jest praktyczne i analityczne -- wole dzialajacy prototyp od dlugich dyskusji.
+### Notion -- knowledge base
 
-Ten projekt to efekt mojej ciekawosci: czy mozna stworzyc powtarzalny pipeline, ktory od promptu AI generuje gotowe assety audio/video? Odpowiedz: tak, i jest open source.
+Use the free Notion plan as an optional knowledge base for pipeline documentation, prompt templates, experiments, and technical references. A full database can be created in the free plan if the project stays within its limits.
 
-| Cecha | Opis |
+### Google Sheets -- asset tracking
+
+Track the status of every asset, including file name, scene type, pipeline stage, output format, and last modification date. Scripts can append or update rows from the pipeline output.
+
+### Discord -- event notifications
+
+A free alternative to Zapier is under consideration for Discord notifications. Suitable options include Discord webhooks, a small Python notifier invoked by pipeline scripts, or n8n/Make in a self-hosted or free tier. Notifications can cover render completion, pipeline errors, and newly generated assets.
+
+### Data flow
+
+```text
+Audio automation toolkit
+  --> manifest.json
+  --> Python automation / local scripts
+       --> Notion (optional documentation)
+       --> Google Sheets (optional asset tracking)
+       --> Discord webhook (optional notifications)
+```
+
+---
+
+## About Me
+
+I am a musician, therapist, and AI-tool enthusiast in middle age.
+
+I am an introverted ISTP-A (Virtuoso) who combines music with a fascination for AI tools. I work as a therapist and explore generative audio and workflow automation in my free time. My approach is practical and analytical: I prefer a working prototype to a long discussion.
+
+This project explores whether a repeatable pipeline can transform AI-generated source audio into ready-to-use assets with code and automation.
+
+| Trait | Description |
 | --- | --- |
-| ISTP (Wirtuoz) | Praktyk, ktory woli dzialanie od teorii. Myers-Briggs: ISTP-A. |
-| Introwertyk + AQ | Wewnetrzna motywacja, gleboka koncentracja, analityczne podejscie. |
-| Muzyk / Terapeuta | Laczenie muzyki z terapia dzwiekiem i technologia generatywna. |
-| AI-tool enthusiast | Automatyzacja workflow przy pomocy AI: UDIO, Python, ffmpeg, Notion, MCP. |
+| ISTP-A (Virtuoso) | A practical person who prefers action to theory |
+| Introvert + AQ | Internal motivation, deep concentration, analytical thinking |
+| Musician / therapist | Combining music, sound therapy, and generative technology |
+| AI-tool enthusiast | Workflow automation with AI, Python, Docker, ffmpeg, and data tools |
 
 ---
 
-## Pakiety
+## Packages
 
 | | Demo | Standard | Pro |
 | --- | --- | --- | --- |
-| Cena | Darmowe | 399 PLN | 799 PLN |
-| Sceny 33 s | 1 | 3 (Explorer, Battle, Ambient) | 3 + pelne video MP4 |
-| MIDI + grafiki | -- | tak | tak |
-| Formaty | MP3 | MP3/WAV + LMMS | MP3/WAV + LMMS + MP4 |
-| Skrypt automatyzujacy | -- | -- | ffmpeg + Python |
-| Instrukcja wdrozenia | -- | -- | tak |
-| Wsparcie techniczne | -- | -- | 30 dni |
-| Dostawa | Natychmiastowa | 48 h | 3-5 dni roboczych |
+| Price | Free | 399 PLN | 799 PLN |
+| 150-second scenes | 1 | 3 (Explorer, Battle, Ambient) | 3 + full MP4 video |
+| MIDI and graphics | -- | Yes | Yes |
+| Formats | MP3 | MP3/WAV + LMMS | MP3/WAV + LMMS + MP4 |
+| Automation script | -- | -- | ffmpeg + Python |
+| Setup guide | -- | -- | Yes |
+| Technical support | -- | -- | 30 days |
+| Delivery | Instant | 48 hours | 3-5 business days |
 
 ---
 
 ## FAQ
 
-**Czy projekt jest open source?**
-Tak. Kod zrodlowy, skrypty Python i konfiguracja pipeline sa dostepne na GitHub: [ga1robe/generative-audio-assets](https://github.com/ga1robe/generative-audio-assets). Kod mozna forkowac, modyfikowac i uzywac zgodnie z licencja MIT. Audio i pozostale assety podlegaja oddzielnym warunkom licencji.
+**Is this project open source?**
 
-**W jakich formatach dostarczane sa pliki?**
-Audio: MP3 (320 kbps) i WAV (44.1 kHz, 16-bit). Pliki MIDI dla kazdej sciezki. Video: MP4 (1080p, H.264). Projekty: LMMS (.mmpz). Grafiki: PNG z przezroczystym tlem.
+The source code, Python scripts, and pipeline configuration are available on GitHub. Code is licensed under MIT. Audio, MIDI, graphics, videos, and other creative assets are subject to separate commercial terms.
 
-**Jak dziala pipeline UDIO -> ffmpeg -> Python?**
-Pipeline sklada sie z 7 etapow: UDIO generuje surowe audio AI, Vocal Remover izoluje instrumenty, Basic Pitch konwertuje do MIDI, LMMS sluzy do aranzacji, Astrofox generuje wizualizacje, ffmpeg laczy audio z video, a skrypty Python automatyzuja caly proces.
+**What formats are delivered?**
 
-**Czym sa petle 33 s i typy scen?**
-Kazdy asset to petla audio o dlugosci 33 sekund, zoptymalizowana do loopowania. Trzy typy scen: Explorer (eksploracja, spokojne tempo), Battle (walka, dynamiczne), Ambient (otoczenie, atmosferyczne).
+Audio: MP3 (320 kbps) and WAV (44.1 kHz, 16-bit). Each stem is available as MIDI where applicable. Video: MP4 (1080p, H.264). Projects: LMMS (.mmpz). Graphics: PNG.
 
-**Jak dzialaja integracje Notion / Google Sheets / Discord?**
-Notion sluzy jako baza wiedzy z dokumentacja i promptami. Google Sheets trackuje status kazdego assetu w pipeline. Discord (przez Zapier MCP) wysyla automatyczne powiadomienia o zakonczeniu renderowania lub bledach.
+**How does the pipeline work?**
 
-**Czy moge uzyc assetow komercyjnie?**
-Tak. Pakiety Demo i Standard zawieraja licencje do uzytku komercyjnego w grach, filmach, reklamach i aplikacjach. Nie mozna jedynie odsprzedawac samych assetow jako produktu. Kod i skrypty sa objete MIT.
+Source audio from [flowmusic.app](https://www.flowmusic.app/) is processed by the [audio-automation-toolkit](https://github.com/ga1robe/audio-automation-toolkit): Demucs separates stems, ASR transcribes vocals, Basic Pitch and heuristics convert stems to MIDI, and optional tools generate visualizations and report data. See that repository's README for Docker commands and `manifest.json` details.
+
+**What are the 150-second scenes?**
+
+They are generated loops longer than 150 seconds, prepared for reuse in Explorer, Battle, and Ambient contexts.
+
+**How do the integrations work?**
+
+Notion can serve as a free knowledge base, Google Sheets can track assets, and Discord webhooks or a small free automation service can send notifications. These integrations are optional and may be refined over time.
+
+**Can the assets be used commercially?**
+
+Commercial use is covered by the terms of the selected package. The assets may not be resold as standalone products or redistributed as an asset pack. The code and scripts are available under MIT.
 
 ---
 
-## Uruchomienie lokalne
+## Local Setup
 
 ```bash
-# Klonuj repozytorium
+# Clone the repository
 git clone https://github.com/ga1robe/generative-audio-assets.git
 cd generative-audio-assets
 
-# Zainstaluj zaleznosci (wymaga Node.js 18+)
+# Install dependencies (Node.js 18+ required)
 pnpm install
 
-# Uruchom serwer deweloperski
+# Start the development server
 pnpm dev
 ```
 
-Aplikacja bedzie dostepna pod adresem `http://localhost:3000`.
+The application is available at `http://localhost:3000`.
 
-### Technologie strony
+### Site Technologies
 
 - Next.js 15 (App Router)
 - Tailwind CSS v4
@@ -187,10 +196,10 @@ Aplikacja bedzie dostepna pod adresem `http://localhost:3000`.
 
 ---
 
-## Licencja
+## License
 
-Kod zrodlowy, skrypty i oprogramowanie w tym repozytorium sa objete licencja [MIT](LICENSE). Licencja MIT nie obejmuje assetow audio, tekstow, grafik, plikow MIDI ani projektow muzycznych. Assety sa dostepne na oddzielnej licencji komercyjnej opisanej w warunkach poszczegolnych pakietow; przed uzyciem nalezy sprawdzic warunki licencji pakietu.
+Source code, scripts, and software in this repository are licensed under [MIT](LICENSE). The MIT license does not cover audio assets, text, graphics, MIDI files, or music projects. These materials are available under the separate commercial license described for each package; review the package terms before use.
 
 ---
 
-&copy; 2026 AudioGen -- generatywne assety audio. Kod open source na [GitHub](https://github.com/ga1robe/generative-audio-assets).
+&copy; 2026 AudioGen -- generative audio assets. Code is open source on [GitHub](https://github.com/ga1robe/generative-audio-assets).
