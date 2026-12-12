@@ -119,7 +119,7 @@ Ten projekt to efekt mojej ciekawosci: czy mozna stworzyc powtarzalny pipeline, 
 | --- | --- |
 | ISTP (Wirtuoz) | Praktyk, ktory woli dzialanie od teorii. Myers-Briggs: ISTP-A. |
 | Introwertyk + AQ | Wewnetrzna motywacja, gleboka koncentracja, analityczne podejscie. |
-| Muzyk / Terapeuta | Laczenie pasje do muzyki z terapia dzwiekiem i technologia generatywna. |
+| Muzyk / Terapeuta | Laczenie muzyki z terapia dzwiekiem i technologia generatywna. |
 | AI-tool enthusiast | Automatyzacja workflow przy pomocy AI: UDIO, Python, ffmpeg, Notion, MCP. |
 
 ---
