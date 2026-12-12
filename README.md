@@ -1,13 +1,16 @@
 # Dzwiek i muzyka generatywna -- gotowe assety i automatyzacja
 
-Gotowe assety dzwiekowe i zautomatyzowane workflowy dla tworcow gier, wideo i projektow interaktywnych. Zoptymalizowane petle 33 s (Explorer, Battle, Ambient), pliki MIDI, wizualizacje i skrypty Python do automatyzacji produkcji.
+Gotowe pakiety generatywnych assetow audio dla tworcow gier, wideo i projektow interaktywnych. Zawieraja petle 33 s (Explorer, Battle, Ambient), pliki MIDI, wizualizacje i skrypty wspierajace produkcje.
+
+Materialy powstaja w dwuetapowym procesie: [audio-automation-toolkit](https://github.com/ga1robe/audio-automation-toolkit) analizuje audio, rozdziela je na 6 sciezek przy uzyciu Demucs, wyciaga metadane, konwertuje sciezki do MIDI i transkrybuje wokale. To repozytorium wykorzystuje te materialy do przygotowania i pakowania gotowych assetow.
 
 | Parametr | Wartosc |
 | --- | --- |
 | Dlugosc petli | 33 s |
 | Typy scen | Explorer / Battle / Ambient |
 | Narzedzi w pipeline | 7 |
-| Licencja kodu | Open source (MIT) |
+| Licencja kodu | MIT (tylko kod i skrypty) |
+| Licencja assetow | Oddzielna licencja komercyjna |
 
 > Repozytorium: <https://github.com/ga1robe/generative-audio-assets>
 
@@ -139,7 +142,7 @@ Ten projekt to efekt mojej ciekawosci: czy mozna stworzyc powtarzalny pipeline, 
 ## FAQ
 
 **Czy projekt jest open source?**
-Tak. Caly kod zrodlowy, skrypty Python i konfiguracja pipeline sa dostepne na GitHub: [ga1robe/generative-audio-assets](https://github.com/ga1robe/generative-audio-assets). Mozesz forkowac, modyfikowac i uzywac we wlasnych projektach.
+Tak. Kod zrodlowy, skrypty Python i konfiguracja pipeline sa dostepne na GitHub: [ga1robe/generative-audio-assets](https://github.com/ga1robe/generative-audio-assets). Kod mozna forkowac, modyfikowac i uzywac zgodnie z licencja MIT. Audio i pozostale assety podlegaja oddzielnym warunkom licencji.
 
 **W jakich formatach dostarczane sa pliki?**
 Audio: MP3 (320 kbps) i WAV (44.1 kHz, 16-bit). Pliki MIDI dla kazdej sciezki. Video: MP4 (1080p, H.264). Projekty: LMMS (.mmpz). Grafiki: PNG z przezroczystym tlem.
@@ -154,7 +157,7 @@ Kazdy asset to petla audio o dlugosci 33 sekund, zoptymalizowana do loopowania. 
 Notion sluzy jako baza wiedzy z dokumentacja i promptami. Google Sheets trackuje status kazdego assetu w pipeline. Discord (przez Zapier MCP) wysyla automatyczne powiadomienia o zakonczeniu renderowania lub bledach.
 
 **Czy moge uzyc assetow komercyjnie?**
-Tak. Pakiety Demo i Standard zawieraja licencje do uzytku komercyjnego w grach, filmach, reklamach i aplikacjach. Kod pipeline jest open source (MIT). Nie mozesz jedynie odsprzedawac samych assetow jako produktu.
+Tak. Pakiety Demo i Standard zawieraja licencje do uzytku komercyjnego w grach, filmach, reklamach i aplikacjach. Nie mozna jedynie odsprzedawac samych assetow jako produktu. Kod i skrypty sa objete MIT.
 
 ---
 
@@ -186,9 +189,8 @@ Aplikacja bedzie dostepna pod adresem `http://localhost:3000`.
 
 ## Licencja
 
-Kod pipeline i skrypty: **MIT**
-Assety muzyczne: licencja komercyjna (szczegoly w pakietach powyzej).
+Kod zrodlowy, skrypty i oprogramowanie w tym repozytorium sa objete licencja [MIT](LICENSE). Licencja MIT nie obejmuje assetow audio, tekstow, grafik, plikow MIDI ani projektow muzycznych. Assety sa dostepne na oddzielnej licencji komercyjnej opisanej w warunkach poszczegolnych pakietow; przed uzyciem nalezy sprawdzic warunki licencji pakietu.
 
 ---
 
-&copy; 2026 AudioGen -- generatywne assety audio. Open source na [GitHub](https://github.com/ga1robe/generative-audio-assets).
+&copy; 2026 AudioGen -- generatywne assety audio. Kod open source na [GitHub](https://github.com/ga1robe/generative-audio-assets).
