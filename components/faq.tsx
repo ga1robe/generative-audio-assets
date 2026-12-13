@@ -4,7 +4,7 @@ const faqs = [
   {
     question: "Czy projekt jest open source?",
     answer:
-      "Tak! Caly kod zrodlowy, skrypty Python i konfiguracja pipeline sa dostepne na GitHub: github.com/ga1robe/generative-audio-assets. Mozesz forkowac, modyfikowac i uzywac we wlasnych projektach.",
+      "Tak. Kod źródłowy, skrypty i konfiguracja pipeline są dostępne na GitHubie na licencji MIT. Licencja kodu nie obejmuje audio, MIDI, grafik, wideo ani innych materiałów kreatywnych.",
   },
   {
     question: "W jakich formatach dostarczane sa pliki?",
@@ -14,7 +14,7 @@ const faqs = [
   {
     question: "Jak działa pipeline Demucs → LMMS → Astrofox?",
     answer:
-      "Demucs rozdziela audio na stemsy, LMMS służy do aranżacji i miksowania, a Astrofox tworzy wizualizacje. W razie potrzeby ASR transkrybuje wokale, a Basic Pitch konwertuje melodię na MIDI.",
+      "Demucs rozdziela audio na stemsy, opcjonalna analiza może użyć ASR do transkrypcji wokali i Basic Pitch do konwersji melodii na MIDI, LMMS służy do produkcji, a Astrofox do wizualizacji. Spektrogram jest opcjonalnym narzędziem analizy.",
   },
   {
     question: "Czym są pętle audio i typy scen?",
@@ -24,12 +24,12 @@ const faqs = [
   {
     question: "Jak dzialaja integracje Notion / Google Sheets / Discord?",
     answer:
-      "Notion sluzy jako baza wiedzy z dokumentacja i promptami. Google Sheets trackuje status kazdego assetu w pipeline. Discord (przez Zapier MCP) wysyla automatyczne powiadomienia o zakonczeniu renderowania lub bledach.",
+      "To rozważane, opcjonalne integracje. Notion może przechowywać dokumentację, Google Sheets śledzić assety, a Discord wysyłać powiadomienia przez webhook. Wspólnym rekordem danych może być manifest.json.",
   },
   {
     question: "Czy moge uzyc assetow komercyjnie?",
     answer:
-      "Tak! Pakiety Demo i Standard zawieraja licencje do uzytku komercyjnego w grach, filmach, reklamach i aplikacjach. Kod pipeline jest open source (MIT). Nie mozesz jedynie odsprzedawac samych assetow jako produktu.",
+      "Warunki komercyjne określa licencja wybranego pakietu. Assetów nie można odsprzedawać jako samodzielnych produktów ani redystrybuować jako paczki. Licencja MIT dotyczy kodu i skryptów.",
   },
 ]
 

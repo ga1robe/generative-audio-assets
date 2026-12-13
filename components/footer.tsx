@@ -34,6 +34,11 @@ export function Footer() {
             <h3 className="font-semibold text-foreground mb-4">Sekcje</h3>
             <ul className="space-y-3 text-sm">
               <li>
+                <a href="#assets" className="text-muted-foreground hover:text-foreground transition-colors">
+                  Assety audio
+                </a>
+              </li>
+              <li>
                 <a href="#benefits" className="text-muted-foreground hover:text-foreground transition-colors">
                   Oferta
                 </a>
@@ -72,6 +77,11 @@ export function Footer() {
               <li>
                 <a href="#about" className="text-muted-foreground hover:text-foreground transition-colors">
                   O mnie
+                </a>
+              </li>
+              <li>
+                <a href="#project-info" className="text-muted-foreground hover:text-foreground transition-colors">
+                  Kod i licencje
                 </a>
               </li>
               <li>

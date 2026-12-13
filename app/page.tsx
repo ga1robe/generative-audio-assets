@@ -10,12 +10,15 @@ import { OrderForm } from "@/components/order-form"
 import { FAQ } from "@/components/faq"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
+import { Assets } from "@/components/assets"
+import { ProjectInfo } from "@/components/project-info"
 
 export default function HomePage() {
   return (
     <div className="min-h-screen">
       <Header />
       <Hero />
+      <Assets />
       <Benefits />
       <Audience />
       <Packages />
@@ -25,6 +28,7 @@ export default function HomePage() {
       <AboutMe />
       <OrderForm />
       <FAQ />
+      <ProjectInfo />
       <Footer />
     </div>
   )

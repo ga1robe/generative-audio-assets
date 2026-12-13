@@ -7,24 +7,24 @@ const integrations = [
     name: "Notion",
     role: "Baza wiedzy",
     description:
-      "Centralna baza wiedzy projektu: dokumentacja pipeline, notatki z eksperymentow, szablony promptow UDIO i referencje techniczne. Zintegrowana z reszta systemu przez API.",
-    status: "Aktywna",
+      "Opcjonalne miejsce na dokumentację pipeline, notatki z eksperymentów, szablony promptów i referencje techniczne.",
+    status: "Rozważana",
   },
   {
     icon: Table,
     name: "Google Sheets",
     role: "Tracking assetow",
     description:
-      "Sledzenie statusu kazdego assetu: nazwa pliku, typ sceny (Explorer/Battle/Ambient), etap pipeline, format wyjsciowy i data ostatniej modyfikacji. Automatyczne aktualizacje z poziomu skryptow.",
-    status: "Aktywna",
+      "Opcjonalny rejestr nazwy pliku, typu sceny, etapu pipeline, formatu wyjściowego i daty modyfikacji; skrypty mogą aktualizować wiersze z manifestu.",
+    status: "Rozważana",
   },
   {
     icon: MessageCircle,
-    name: "Discord via Zapier MCP",
+    name: "Discord",
     role: "Alerty i notyfikacje",
     description:
-      "Automatyczne powiadomienia Discord przy kluczowych zdarzeniach: zakonczenie renderowania, bledy w pipeline, nowe assety gotowe do review. Konfigurowane przez Zapier MCP.",
-    status: "Aktywna",
+      "Opcjonalne powiadomienia przez webhook o zakończeniu renderowania, błędach pipeline i nowych assetach. Możliwa integracja przez mały skrypt, n8n lub Make.",
+    status: "Rozważana",
   },
 ]
 
@@ -37,7 +37,7 @@ export function Integrations() {
             Integracje i automatyzacja
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            Notion, Google Sheets i Discord wspolpracuja w jednym systemie
+            Opcjonalne integracje oparte na wygenerowanym pliku manifest.json
           </p>
         </div>
 
@@ -56,7 +56,7 @@ export function Integrations() {
                         {integration.role}
                       </span>
                       <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
-                        <span className="h-1.5 w-1.5 rounded-full bg-green-500" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
                         {integration.status}
                       </span>
                     </div>
@@ -69,30 +69,29 @@ export function Integrations() {
 
           {/* Flow diagram */}
           <div className="mt-12 rounded-lg border border-border bg-card p-8">
-            <h3 className="text-lg font-semibold text-card-foreground mb-6 text-center">Przeplyw danych</h3>
+            <h3 className="text-lg font-semibold text-card-foreground mb-6 text-center">Przepływ danych</h3>
             <div className="flex flex-wrap items-center justify-center gap-4 text-sm">
               <div className="rounded-lg bg-accent/10 border border-accent/30 px-4 py-2 text-accent font-medium">
-                Python scripts
+                Audio automation toolkit
               </div>
               <ArrowRight className="h-4 w-4 text-muted-foreground" />
               <div className="rounded-lg bg-accent/10 border border-accent/30 px-4 py-2 text-accent font-medium">
-                Google Sheets
+                manifest.json
               </div>
               <ArrowRight className="h-4 w-4 text-muted-foreground" />
               <div className="rounded-lg bg-accent/10 border border-accent/30 px-4 py-2 text-accent font-medium">
-                Zapier MCP
+                Python automation
               </div>
               <ArrowRight className="h-4 w-4 text-muted-foreground" />
               <div className="rounded-lg bg-accent/10 border border-accent/30 px-4 py-2 text-accent font-medium">
-                Discord
+                Notion / Sheets / Discord
               </div>
             </div>
             <div className="flex items-center justify-center mt-4">
               <div className="flex items-center gap-4 text-sm">
                 <div className="rounded-lg bg-muted border border-border px-4 py-2 text-muted-foreground font-medium">
-                  Notion
+                  Integracje opcjonalne, nadal w fazie rozważań
                 </div>
-                <span className="text-xs text-muted-foreground">dokumentacja + prompty</span>
               </div>
             </div>
           </div>

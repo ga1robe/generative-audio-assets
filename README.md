@@ -2,13 +2,13 @@
 
 Ready-to-use generative audio assets for game, video, and interactive media creators. The collection includes sound loops longer than 150 seconds, MIDI files, visualizations, project files, and automation scripts for Explorer, Battle, and Ambient scenes.
 
-The main production pipeline has three stages: [Demucs](https://github.com/facebookresearch/demucs) separates audio into stems, [LMMS](https://github.com/LMMS/lmms) handles music production, and [Astrofox](https://github.com/astrofox-io/astrofox) creates audio visualizations. Supporting analysis tools include [ASR (Whisper)](https://github.com/openai/whisper) and [Basic Pitch](https://github.com/spotify/basic-pitch). This repository packages and presents the resulting materials as ready-to-use asset packs.
+The production pipeline uses [Demucs](https://github.com/facebookresearch/demucs) for stem separation, optional analysis tools for transcription and MIDI conversion, [LMMS](https://github.com/LMMS/lmms) for music production, and [Astrofox](https://github.com/astrofox-io/astrofox) for audio visualizations. This repository packages and presents the resulting materials as ready-to-use asset packs.
 
 | Parameter | Value |
 | --- | --- |
 | Loop length | More than 150 seconds |
 | Scene types | Explorer / Battle / Ambient |
-| Main pipeline stages | Demucs, LMMS, Astrofox |
+| Pipeline stages | Demucs, optional Analysis, LMMS, Astrofox |
 | Supporting analysis | ASR (Whisper/faster-whisper), Basic Pitch |
 | Code license | MIT (code and scripts only) |
 | Asset license | Separate commercial license |
@@ -52,10 +52,10 @@ Output formats:
 
 ## Technical Pipeline
 
-The main audio production pipeline is:
+The audio production pipeline is:
 
 ```text
-Demucs --> LMMS --> Astrofox
+Demucs --> Analysis (optional) --> LMMS --> Astrofox
 ```
 
 ### Pipeline stages
@@ -63,8 +63,10 @@ Demucs --> LMMS --> Astrofox
 | # | Tool | Role | Description |
 | --- | --- | --- | --- |
 | 1 | **[Demucs](https://github.com/facebookresearch/demucs)** | Stem separation | Separate source audio into stems for production |
-| 2 | **[LMMS](https://github.com/LMMS/lmms)** | Production | Arrange, layer instruments, and prepare mixes |
-| 3 | **[Astrofox](https://github.com/astrofox-io/astrofox)** | Visualization | Generate audio visualizations |
+| Supporting analysis tools | **[ASR (Whisper)](https://github.com/openai/whisper)**, [faster-whisper](https://github.com/SYSTRAN/faster-whisper), [Basic Pitch](https://github.com/spotify/basic-pitch) | Transcription and audio-to-MIDI | Optional tools for vocal transcription and melodic audio-to-MIDI |
+| 2 | **Analysis** (optional) | Audio analysis | ASR transcription, Basic Pitch MIDI conversion, and optional spectrogram inspection |
+| 3 | **[LMMS](https://github.com/LMMS/lmms)** | Production | Arrange, layer instruments, and prepare mixes |
+| 4 | **[Astrofox](https://github.com/astrofox-io/astrofox)** | Visualization | Generate audio visualizations |
 
 ### Tool categories
 
@@ -72,12 +74,7 @@ Demucs --> LMMS --> Astrofox
 - **Production:** LMMS
 - **Visualization:** Astrofox
 
-### Supporting analysis tools
-
-- **[ASR (Whisper)](https://github.com/openai/whisper)** or [faster-whisper](https://github.com/SYSTRAN/faster-whisper) can transcribe vocals.
-- **[Basic Pitch](https://github.com/spotify/basic-pitch)** can convert melodic audio to MIDI.
-
-These are optional supporting tools, not additional stages in the three-step production pipeline. See [audio-automation-toolkit](https://github.com/ga1robe/audio-automation-toolkit) for related automation details.
+ASR and Basic Pitch support the optional Analysis stage; they are not required for every asset. Spectrogram inspection is optional. See [audio-automation-toolkit](https://github.com/ga1robe/audio-automation-toolkit) for related automation details.
 
 ---
 
@@ -177,18 +174,18 @@ Commercial use is covered by the terms of the selected package. The assets may n
 git clone https://github.com/ga1robe/generative-audio-assets.git
 cd generative-audio-assets
 
-# Install dependencies (Node.js 18+ required)
-pnpm install
+# Install dependencies (Node.js 20.9+ required)
+npm install
 
 # Start the development server
-pnpm dev
+npm run dev
 ```
 
 The application is available at `http://localhost:3000`.
 
 ### Site Technologies
 
-- Next.js 15 (App Router)
+- Next.js 16 (App Router)
 - Tailwind CSS v4
 - shadcn/ui
 - TypeScript

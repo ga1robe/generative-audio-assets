@@ -12,6 +12,9 @@ export function Header() {
           </div>
 
           <nav className="hidden md:flex items-center gap-8">
+            <a href="#assets" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+              Assety
+            </a>
             <a href="#benefits" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
               Oferta
             </a>
