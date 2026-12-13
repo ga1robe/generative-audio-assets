@@ -1,9 +1,9 @@
+import { Fragment } from "react"
 import {
   Code,
   AudioWaveform as Waveform,
   ImageIcon,
   ArrowRight,
-  FileAudio,
   type LucideIcon,
 } from "lucide-react"
 
@@ -17,13 +17,19 @@ const pipelineSteps = [
   },
   {
     step: 2,
+    name: "Analysis",
+    description: "Opcjonalna transkrypcja i konwersja melodii do MIDI; spektrogram do analizy audio w razie potrzeby",
+    category: "Analiza (opcjonalna)",
+  },
+  {
+    step: 3,
     name: "LMMS",
     href: "https://github.com/LMMS/lmms",
     description: "Aranżacja, layering instrumentów i miksowanie",
     category: "Produkcja",
   },
   {
-    step: 3,
+    step: 4,
     name: "Astrofox",
     href: "https://github.com/astrofox-io/astrofox",
     description: "Tworzenie wizualizacji audio i animowanego waveformu",
@@ -56,15 +62,6 @@ const technologies: { icon: LucideIcon; category: string; tools: { name: string;
       { name: "Audio-reactive video" },
     ],
   },
-  {
-    icon: FileAudio,
-    category: "Narzędzia wspierające",
-    tools: [
-      { name: "ASR (Whisper)", href: "https://github.com/openai/whisper" },
-      { name: "faster-whisper", href: "https://github.com/SYSTRAN/faster-whisper" },
-      { name: "Basic Pitch", href: "https://github.com/spotify/basic-pitch" },
-    ],
-  },
 ]
 
 export function Technology() {
@@ -76,8 +73,82 @@ export function Technology() {
             Pipeline techniczny
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            3 etapy od separacji audio do gotowej wizualizacji
+            Trzy główne etapy produkcji z opcjonalną analizą audio
           </p>
+        </div>
+
+        <div className="mx-auto mb-12 max-w-5xl overflow-x-auto rounded-lg border border-border bg-card">
+          <table className="w-full min-w-[42rem] border-collapse text-left text-sm">
+            <thead className="bg-muted/50 text-foreground">
+              <tr>
+                <th scope="col" className="px-5 py-3 font-semibold">Pipeline stages</th>
+                <th scope="col" className="px-5 py-3 font-semibold">Tool</th>
+                <th scope="col" className="px-5 py-3 font-semibold">Role</th>
+                <th scope="col" className="px-5 py-3 font-semibold">Description</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border text-muted-foreground">
+              {pipelineSteps.map((step) => (
+                <Fragment key={step.step}>
+                  <tr>
+                    <td className="px-5 py-4 font-medium text-foreground">{step.step}</td>
+                    <td className="px-5 py-4">
+                      {step.href ? (
+                        <a
+                          href={step.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-semibold text-foreground underline decoration-accent/60 underline-offset-4 hover:text-accent"
+                        >
+                          {step.name}
+                        </a>
+                      ) : (
+                        <span className="font-semibold text-foreground">{step.name}</span>
+                      )}
+                    </td>
+                    <td className="px-5 py-4">{step.category}</td>
+                    <td className="px-5 py-4">{step.description}</td>
+                  </tr>
+                  {step.name === "Demucs" && (
+                    <tr className="bg-muted/20">
+                      <th scope="row" className="px-5 py-4 font-semibold text-foreground">
+                        Supporting analysis tools
+                      </th>
+                      <td colSpan={3} className="px-5 py-4">
+                        <a
+                          href="https://github.com/openai/whisper"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-accent underline underline-offset-4 hover:text-accent/80"
+                        >
+                          ASR (Whisper)
+                        </a>
+                        {" / "}
+                        <a
+                          href="https://github.com/SYSTRAN/faster-whisper"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-accent underline underline-offset-4 hover:text-accent/80"
+                        >
+                          faster-whisper
+                        </a>
+                        {" / "}
+                        <a
+                          href="https://github.com/spotify/basic-pitch"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-accent underline underline-offset-4 hover:text-accent/80"
+                        >
+                          Basic Pitch
+                        </a>
+                        <span> — opcjonalna transkrypcja i audio-to-MIDI.</span>
+                      </td>
+                    </tr>
+                  )}
+                </Fragment>
+              ))}
+            </tbody>
+          </table>
         </div>
 
         {/* Pipeline flow */}
@@ -89,14 +160,18 @@ export function Technology() {
                   <div className="flex h-12 w-12 items-center justify-center rounded-full bg-accent/15 text-accent font-bold text-sm border border-accent/30">
                     {step.step}
                   </div>
-                  <a
-                    href={step.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-2 text-xs font-semibold text-foreground underline decoration-accent/60 underline-offset-4 hover:text-accent whitespace-nowrap"
-                  >
-                    {step.name}
-                  </a>
+                  {step.href ? (
+                    <a
+                      href={step.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 text-xs font-semibold text-foreground underline decoration-accent/60 underline-offset-4 hover:text-accent whitespace-nowrap"
+                    >
+                      {step.name}
+                    </a>
+                  ) : (
+                    <span className="mt-2 text-xs font-semibold text-foreground whitespace-nowrap">{step.name}</span>
+                  )}
                   <span className="text-[10px] text-muted-foreground">{step.category}</span>
                 </div>
                 {index < pipelineSteps.length - 1 && (
@@ -148,14 +223,18 @@ export function Technology() {
                     {step.step}
                   </div>
                   <div className="pt-0.5">
-                    <a
-                      href={step.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-foreground font-medium underline decoration-accent/60 underline-offset-4 hover:text-accent"
-                    >
-                      {step.name}
-                    </a>
+                    {step.href ? (
+                      <a
+                        href={step.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-foreground font-medium underline decoration-accent/60 underline-offset-4 hover:text-accent"
+                      >
+                        {step.name}
+                      </a>
+                    ) : (
+                      <div className="text-foreground font-medium">{step.name}</div>
+                    )}
                     <div className="text-sm text-muted-foreground">{step.description}</div>
                   </div>
                 </div>

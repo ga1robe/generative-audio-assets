@@ -5,22 +5,22 @@ const traits = [
   {
     icon: User,
     label: "ISTP (Wirtuoz)",
-    description: "Praktyk, ktory woli dzialanie od teorii. Myers-Briggs: ISTP-A.",
+    description: "Praktyk, który woli działanie od teorii. Myers-Briggs: ISTP-A.",
   },
   {
     icon: Brain,
     label: "Introwertyk + AQ",
-    description: "Wewnetrzna motywacja, gleboka koncentracja, analityczne podejscie do problemow.",
+    description: "Wewnętrzna motywacja, głęboka koncentracja i analityczne podejście do problemów.",
   },
   {
     icon: Music,
     label: "Muzyk / Terapeuta",
-    description: "Laczenie muzyki z terapia dzwiekiem i technologia generatywna.",
+    description: "Łączenie muzyki z terapią dźwiękiem i technologią generatywną.",
   },
   {
     icon: Wrench,
     label: "AI-tool enthusiast",
-    description: "Automatyzacja workflow przy pomocy AI: UDIO, Python, ffmpeg, Notion, MCP.",
+    description: "Automatyzacja workflow przy pomocy AI, Python, Dockera, ffmpeg i narzędzi danych.",
   },
 ]
 
@@ -31,18 +31,20 @@ export function AboutMe() {
         <div className="mx-auto max-w-2xl text-center mb-16">
           <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl text-balance">O mnie</h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            Muzyk, terapeuta i entuzjasta narzedzi AI w srednim wieku
+            Muzyk, terapeuta i entuzjasta narzędzi AI w średnim wieku
           </p>
         </div>
 
         <div className="mx-auto max-w-4xl">
           <Card className="bg-card p-8 lg:p-12 mb-8">
             <p className="text-muted-foreground leading-relaxed text-lg">
-              Jestem introwertykiem ISTP-A (Wirtuoz) w srednim wieku, ktory laczy pasje do muzyki z fascynacja narzediami AI. Na co dzien pracuje jako terapeuta, a w wolnym czasie eksploruje mozliwosci generatywnego audio i automatyzacji workflow. Moje podejscie jest praktyczne i analityczne
-              — wole dzialajacy prototyp od dlugich dyskusji.
+              Jestem introwertykiem ISTP-A (Wirtuoz) w średnim wieku, który łączy pasję do muzyki z fascynacją narzędziami AI. Pracuję
+              jako terapeuta, a w wolnym czasie eksploruję generatywne audio i automatyzację workflow. Moje podejście
+              jest praktyczne i analityczne — wolę działający prototyp od długich dyskusji.
             </p>
             <p className="text-muted-foreground leading-relaxed mt-4">
-              Ten projekt to efekt mojej ciekawosci: czy mozna stworzyc powtarzalny pipeline, ktory od promptu AI generuje gotowe assety audio/video? Odpowiedz: tak, i jest open source.
+              Ten projekt sprawdza, czy powtarzalny pipeline może przekształcić źródłowe audio w gotowe assety przy
+              użyciu kodu i automatyzacji. Odpowiedź: tak — kod jest open source.
             </p>
           </Card>
 
