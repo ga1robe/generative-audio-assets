@@ -7,7 +7,7 @@ const packages = [
     name: "Demo",
     price: "Darmowe",
     description: "Szybkie użycie i test",
-    features: ["1 scena 33s (audio)", "Mini-grafika wizualizacji", "Format: MP3", "Natychmiastowy dostęp"],
+    features: ["1 scena 150s+ (audio)", "Mini-grafika wizualizacji", "Format: MP3", "Natychmiastowy dostęp"],
     cta: "Pobierz demo",
     highlighted: false,
   },

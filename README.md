@@ -2,13 +2,13 @@
 
 Ready-to-use generative audio assets for game, video, and interactive media creators. The collection includes sound loops longer than 150 seconds, MIDI files, visualizations, project files, and automation scripts for Explorer, Battle, and Ambient scenes.
 
-The assets are produced through a two-stage workflow: [audio-automation-toolkit](https://github.com/ga1robe/audio-automation-toolkit) analyzes source audio, separates it into six stems with Demucs, extracts metadata, converts stems to MIDI, and transcribes vocals. This repository packages and presents the resulting materials as ready-to-use asset packs.
+The assets are prepared through a three-stage pipeline: Demucs separates source audio into stems, LMMS is used for production, and Astrofox creates audio visualizations. This repository packages and presents the resulting materials as ready-to-use asset packs.
 
 | Parameter | Value |
 | --- | --- |
 | Loop length | More than 150 seconds |
 | Scene types | Explorer / Battle / Ambient |
-| Main pipeline tools | Docker, Demucs, Basic Pitch, Whisper/faster-whisper, LMMS, Astrofox, ffmpeg |
+| Pipeline stages | Demucs, LMMS, Astrofox |
 | Code license | MIT (code and scripts only) |
 | Asset license | Separate commercial license |
 
@@ -51,33 +51,27 @@ Output formats:
 
 ## Technical Pipeline
 
-The generation and preparation workflow is:
+The audio production pipeline has three stages:
 
 ```text
-flowmusic.app --> Demucs --> ASR --> Basic Pitch --> LMMS --> Astrofox --> ffmpeg --> Python automation
+Demucs --> LMMS --> Astrofox
 ```
 
 ### Pipeline stages
 
 | # | Tool | Role | Description |
 | --- | --- | --- | --- |
-| 1 | **[flowmusic.app](https://www.flowmusic.app/)** | Generation | Generate source music from text prompts |
-| 2 | **Demucs** | Stem separation | Split source audio into six stems: vocals, drums, bass, guitar, piano, and other |
-| 3 | **ASR** | Speech recognition | Extract and transcribe vocals with Whisper/faster-whisper or a compatible transcription module |
-| 4 | **Basic Pitch** | Audio-to-MIDI | Convert melodic stems to MIDI; use heuristics for drums and bass |
-| 5 | **LMMS** | Production | Arrange MIDI, layer instruments, and prepare mixes |
-| 6 | **Astrofox** | Visualization | Generate audio visualizations and spectrograms |
-| 7 | **ffmpeg** | Encoding | Combine audio and video and convert formats |
-| 8 | **Docker and Python** | Automation | Run the pipeline in isolated environments and automate batch processing |
+| 1 | **Demucs** | Stem separation | Separate source audio into stems for further production |
+| 2 | **LMMS** | Production | Arrange, layer instruments, and mix audio |
+| 3 | **Astrofox** | Visualization | Create visualizations for audio |
 
 ### Tool categories
 
-- **Generation:** [flowmusic.app](https://www.flowmusic.app/) for source audio
-- **Analysis and production:** Demucs, Basic Pitch, LMMS, and ASR
-- **Visualization and encoding:** Astrofox and ffmpeg
-- **Automation:** Python scripts and Docker containers
+- **Stem separation:** Demucs
+- **Production:** LMMS
+- **Visualization:** Astrofox
 
-The complete technical implementation is documented in [ga1robe/audio-automation-toolkit](https://github.com/ga1robe/audio-automation-toolkit). It can process long recordings in chunks, generate a consolidated `manifest.json`, and run Docker workloads across separate base, TensorFlow, and ASR environments.
+The [audio-automation-toolkit](https://github.com/ga1robe/audio-automation-toolkit) contains additional implementation details and optional automation utilities.
 
 ---
 
@@ -134,7 +128,7 @@ This project explores whether a repeatable pipeline can transform AI-generated s
 | Price | Free | 399 PLN | 799 PLN |
 | 150-second scenes | 1 | 3 (Explorer, Battle, Ambient) | 3 + full MP4 video |
 | MIDI and graphics | -- | Yes | Yes |
-| Formats | MP3 | MP3/WAV + LMMS | MP3/WAV + LMMS + MP4 |
+| Formats | MP3 | MP3/WAV | MP3/WAV + MP4 + optional LMMS |
 | Automation script | -- | -- | ffmpeg + Python |
 | Setup guide | -- | -- | Yes |
 | Technical support | -- | -- | 30 days |
@@ -148,13 +142,13 @@ This project explores whether a repeatable pipeline can transform AI-generated s
 
 The source code, Python scripts, and pipeline configuration are available on GitHub. Code is licensed under MIT. Audio, MIDI, graphics, videos, and other creative assets are subject to separate commercial terms.
 
-**What formats are delivered?**
+**What formats are delivered in each package?**
 
-Audio: MP3 (320 kbps) and WAV (44.1 kHz, 16-bit). Each stem is available as MIDI where applicable. Video: MP4 (1080p, H.264). Projects: LMMS (.mmpz). Graphics: PNG.
+Demo includes MP3; Standard includes MP3/WAV; Pro includes MP3/WAV + MP4, with an LMMS project available optionally.
 
 **How does the pipeline work?**
 
-Source audio from [flowmusic.app](https://www.flowmusic.app/) is processed by the [audio-automation-toolkit](https://github.com/ga1robe/audio-automation-toolkit): Demucs separates stems, ASR transcribes vocals, Basic Pitch and heuristics convert stems to MIDI, and optional tools generate visualizations and report data. See that repository's README for Docker commands and `manifest.json` details.
+The three stages are Demucs for stem separation, LMMS for production, and Astrofox for audio visualization.
 
 **What are the 150-second scenes?**
 

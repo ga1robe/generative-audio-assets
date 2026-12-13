@@ -13,7 +13,7 @@ export function Hero() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75"></span>
               <span className="relative inline-flex h-2 w-2 rounded-full bg-accent"></span>
             </span>
-            Pipeline 2026: UDIO &rarr; LMMS &rarr; Astrofox &rarr; ffmpeg
+            Pipeline: Demucs &rarr; LMMS &rarr; Astrofox
           </div>
 
           <h1 className="mb-6 text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl text-balance">
@@ -21,7 +21,7 @@ export function Hero() {
           </h1>
 
           <p className="mb-8 text-lg text-muted-foreground sm:text-xl text-balance">
-            Gotowe assety dźwiękowe i zautomatyzowane workflowy dla twórców gier, wideo i projektów interaktywnych. Zoptymalizowane pętle 33s (Explorer, Battle, Ambient), pliki MIDI, wizualizacje i skrypty Python do automatyzacji produkcji.
+            Gotowe assety dźwiękowe dla twórców gier, wideo i projektów interaktywnych. Pętle audio dłuższe niż 150 sekund w trzech wariantach: Explorer, Battle i Ambient, a także MIDI i wizualizacje.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -44,7 +44,7 @@ export function Hero() {
 
           <div className="mt-16 grid grid-cols-2 gap-8 md:grid-cols-4">
             <div>
-              <div className="text-3xl font-bold text-accent">33s</div>
+              <div className="text-3xl font-bold text-accent">150s+</div>
               <div className="text-sm text-muted-foreground">Pętle audio</div>
             </div>
             <div>
@@ -52,8 +52,8 @@ export function Hero() {
               <div className="text-sm text-muted-foreground">Explorer / Battle / Ambient</div>
             </div>
             <div>
-              <div className="text-3xl font-bold text-accent">7</div>
-              <div className="text-sm text-muted-foreground">Narzędzi w pipeline</div>
+              <div className="text-3xl font-bold text-accent">3</div>
+              <div className="text-sm text-muted-foreground">Etapy pipeline</div>
             </div>
             <div>
               <div className="text-3xl font-bold text-accent">100%</div>

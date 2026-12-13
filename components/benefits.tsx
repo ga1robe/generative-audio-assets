@@ -4,23 +4,23 @@ import { Music, FileAudio, Cog, Zap } from "lucide-react"
 const benefits = [
   {
     icon: Music,
-    title: "Gotowe sceny 33s",
+    title: "Gotowe sceny 150s+",
     description: "Explorer / Battle / Ambient — natychmiastowe użycie w Twoich projektach",
   },
   {
     icon: FileAudio,
     title: "Pełny pakiet plików",
-    description: "mp3/wav, mp4, MIDI, grafiki i kompletny projekt LMMS",
+    description: "MP3 w Demo, MP3/WAV w Standard oraz MP4 i opcjonalny projekt LMMS w Pro",
   },
   {
     icon: Cog,
-    title: "Automatyzacja workflow",
-    description: "Skrypty Python + szczegółowa instrukcja wdrożenia",
+    title: "Trzyetapowy pipeline",
+    description: "Demucs do separacji audio, LMMS do produkcji i Astrofox do wizualizacji",
   },
   {
     icon: Zap,
     title: "Optymalizacja zasobów",
-    description: "Konfiguracja narzędzi: astrofox + htop monitoring",
+    description: "Przejrzysty proces od separacji stemów do gotowej wizualizacji",
   },
 ]
 
