@@ -7,7 +7,7 @@ const packages = [
     name: "Demo",
     price: "Darmowe",
     description: "Szybkie użycie i test",
-    features: ["1 scena 33s (audio)", "Mini-grafika wizualizacji", "Format MP3", "Natychmiastowy dostęp"],
+    features: ["1 scena 33s (audio)", "Mini-grafika wizualizacji", "Format: MP3", "Natychmiastowy dostęp"],
     cta: "Pobierz demo",
     highlighted: false,
   },
@@ -18,7 +18,7 @@ const packages = [
     features: [
       "3 sceny (Explorer, Battle, Ambient)",
       "Pliki MIDI + grafiki",
-      "MP3/WAV + projekt LMMS",
+      "Format: MP3/WAV",
       "Dostawa w 48h",
     ],
     cta: "Zamów teraz",
@@ -30,7 +30,8 @@ const packages = [
     description: "Pełna automatyzacja",
     features: [
       "Wszystko z pakietu Standard",
-      "Pełne video MP4",
+      "Format: MP3/WAV + MP4",
+      "Projekt LMMS (opcjonalnie)",
       "Skrypt automatyzujący (ffmpeg + Python)",
       "Instrukcja wdrożenia",
       "Wsparcie techniczne 30 dni",

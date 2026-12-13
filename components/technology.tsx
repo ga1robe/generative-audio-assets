@@ -1,70 +1,41 @@
-import { Code, AudioWaveform as Waveform, ImageIcon, Cog, ArrowRight } from "lucide-react"
+import { Code, AudioWaveform as Waveform, ImageIcon, ArrowRight } from "lucide-react"
 
 const pipelineSteps = [
   {
     step: 1,
-    name: "UDIO",
-    description: "Generacja surowego audio AI na podstawie promptu tekstowego",
-    category: "Generacja",
+    name: "Demucs",
+    description: "Separacja źródłowego audio na stemsy do dalszej pracy",
+    category: "Separacja audio",
   },
   {
     step: 2,
-    name: "Vocal Remover",
-    description: "Izolacja instrumentalnej ścieżki, usuwanie wokali",
-    category: "Separacja",
-  },
-  {
-    step: 3,
-    name: "Basic Pitch",
-    description: "Konwersja audio do MIDI z detekcją nut i tempa",
-    category: "Analiza",
-  },
-  {
-    step: 4,
     name: "LMMS",
-    description: "Aranżacja MIDI, layering instrumentów, miksowanie",
+    description: "Aranżacja, layering instrumentów i miksowanie",
     category: "Produkcja",
   },
   {
-    step: 5,
+    step: 3,
     name: "Astrofox",
-    description: "Generowanie wizualizacji audio (spektrogramy, waveformy)",
+    description: "Tworzenie wizualizacji audio i animowanego waveformu",
     category: "Wizualizacja",
-  },
-  {
-    step: 6,
-    name: "ffmpeg",
-    description: "Łączenie audio z video, konwersja formatów, batch export",
-    category: "Encoding",
-  },
-  {
-    step: 7,
-    name: "Python scripts",
-    description: "Automatyzacja całego pipeline, batch processing, metadane",
-    category: "Automatyzacja",
   },
 ]
 
 const technologies = [
   {
     icon: Waveform,
-    category: "Generacja AI",
-    tools: ["UDIO (audio gen)", "Vocal Remover (izolacja)"],
+    category: "Separacja audio",
+    tools: ["Demucs", "Separacja na stemsy"],
   },
   {
     icon: Code,
-    category: "Analiza i produkcja",
-    tools: ["Basic Pitch (audio-to-MIDI)", "LMMS (DAW open source)"],
+    category: "Produkcja",
+    tools: ["LMMS", "Aranżacja i miksowanie"],
   },
   {
     icon: ImageIcon,
-    category: "Wizualizacja i encoding",
-    tools: ["Astrofox (visualizer)", "ffmpeg (media toolkit)"],
-  },
-  {
-    icon: Cog,
-    category: "Automatyzacja",
-    tools: ["Python (orchestrator)", "Bash + htop (monitoring)"],
+    category: "Wizualizacja",
+    tools: ["Astrofox", "Audio-reactive video"],
   },
 ]
 
@@ -77,7 +48,7 @@ export function Technology() {
             Pipeline techniczny
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            7 etapów od promptu AI do gotowego assetu audio/video
+            3 etapy od separacji audio do gotowej wizualizacji
           </p>
         </div>
 
@@ -149,7 +120,7 @@ export function Technology() {
             >
               GitHub
             </a>
-            . Skrypty Python automatyzują kolejne etapy, dzięki czemu proces od promptu do gotowego assetu jest powtarzalny i skalowalny.
+            . Pipeline łączy separację stemów, produkcję muzyczną i wizualizację audio.
           </p>
         </div>
       </div>
