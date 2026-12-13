@@ -17,9 +17,9 @@ export function CaseStudy() {
             <div className="mb-8">
               <h3 className="text-xl font-semibold text-card-foreground mb-4">Projekt: Fantasy RPG "Shadow Realm"</h3>
               <p className="text-muted-foreground leading-relaxed">
-                Studio indie potrzebowało szybkiego wdrożenia audio dla prototypu gry. Pipeline obejmował separację stemów
-                w Demucs, produkcję w LMMS i wizualizację w Astrofox, dostarczając trzy sceny muzyczne (Explorer, Battle,
-                Ambient) jako pętle dłuższe niż 150 sekund.
+                Studio indie potrzebowało szybkiego wdrożenia audio dla prototypu gry. Pipeline dostarczył trzy sceny
+                muzyczne (Explorer, Battle, Ambient) jako pętle dłuższe niż 150 sekund, z separacją stemów w Demucs,
+                produkcją w LMMS i wizualizacją w Astrofox.
               </p>
             </div>
 

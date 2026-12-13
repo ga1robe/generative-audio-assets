@@ -30,8 +30,7 @@ const packages = [
     description: "Pełna automatyzacja",
     features: [
       "Wszystko z pakietu Standard",
-      "Format: MP3/WAV + MP4",
-      "Projekt LMMS (opcjonalnie)",
+      "Format: MP3/WAV + MP4 + LMMS (opcjonalnie)",
       "Skrypt automatyzujący (ffmpeg + Python)",
       "Instrukcja wdrożenia",
       "Wsparcie techniczne 30 dni",

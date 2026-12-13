@@ -7,7 +7,7 @@ const integrations = [
     name: "Notion",
     role: "Baza wiedzy",
     description:
-      "Centralna baza wiedzy projektu: dokumentacja pipeline, notatki z eksperymentów, szablony promptów audio i referencje techniczne. Zintegrowana z resztą systemu przez API.",
+      "Centralna baza wiedzy projektu: dokumentacja pipeline, notatki z eksperymentow, szablony promptow UDIO i referencje techniczne. Zintegrowana z reszta systemu przez API.",
     status: "Aktywna",
   },
   {

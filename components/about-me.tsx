@@ -20,7 +20,7 @@ const traits = [
   {
     icon: Wrench,
     label: "AI-tool enthusiast",
-    description: "Eksperymentowanie z narzędziami audio, AI i automatyzacją workflow.",
+    description: "Automatyzacja workflow przy pomocy AI: UDIO, Python, ffmpeg, Notion, MCP.",
   },
 ]
 
@@ -42,7 +42,7 @@ export function AboutMe() {
               — wole dzialajacy prototyp od dlugich dyskusji.
             </p>
             <p className="text-muted-foreground leading-relaxed mt-4">
-              Ten projekt to efekt mojej ciekawości: czy można stworzyć powtarzalny pipeline przygotowujący gotowe assety audio i wizualizacje? Odpowiedź: tak, i jest open source.
+              Ten projekt to efekt mojej ciekawosci: czy mozna stworzyc powtarzalny pipeline, ktory od promptu AI generuje gotowe assety audio/video? Odpowiedz: tak, i jest open source.
             </p>
           </Card>
 

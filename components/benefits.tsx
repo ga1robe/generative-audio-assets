@@ -10,17 +10,17 @@ const benefits = [
   {
     icon: FileAudio,
     title: "Pełny pakiet plików",
-    description: "MP3 w Demo, MP3/WAV w Standard oraz MP4 i opcjonalny projekt LMMS w Pro",
+    description: "Demo: MP3; Standard: MP3/WAV; Pro: MP3/WAV + MP4, z opcjonalnym projektem LMMS",
   },
   {
     icon: Cog,
-    title: "Trzyetapowy pipeline",
-    description: "Demucs do separacji audio, LMMS do produkcji i Astrofox do wizualizacji",
+    title: "Automatyzacja workflow",
+    description: "Skrypty Python + szczegółowa instrukcja wdrożenia",
   },
   {
     icon: Zap,
     title: "Optymalizacja zasobów",
-    description: "Przejrzysty proces od separacji stemów do gotowej wizualizacji",
+    description: "Konfiguracja narzędzi: astrofox + htop monitoring",
   },
 ]
 

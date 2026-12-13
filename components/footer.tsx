@@ -11,7 +11,8 @@ export function Footer() {
               <span className="text-lg font-semibold">AudioGen</span>
             </div>
             <p className="text-sm text-muted-foreground leading-relaxed max-w-md">
-              Generatywne assety audio przygotowane w trzyetapowym pipeline: Demucs, LMMS i Astrofox.
+              Generatywne assety audio, otwarty pipeline i automatyzacja workflow. Demucs, LMMS i Astrofox — od separacji
+              audio do gotowej wizualizacji.
             </p>
             <div className="flex items-center gap-4 mt-6">
               <a href="#order" className="text-muted-foreground hover:text-foreground transition-colors" aria-label="Email">
