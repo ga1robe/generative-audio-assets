@@ -6,24 +6,10 @@ import "./globals.css"
 export const metadata: Metadata = {
   title: "Dźwięk i muzyka generatywna – gotowe assety i automatyzacja",
   description:
-    "Generatywne assety audio 33s (Explorer, Battle, Ambient), pipeline UDIO → Vocal Remover → Basic Pitch → LMMS → Astrofox → ffmpeg → Python. Open source, integracje z Notion, Google Sheets i Discord.",
+    "Generatywne assety audio (Explorer, Battle, Ambient) przygotowane z użyciem Demucs, LMMS i Astrofox.",
   generator: "v0.app",
   icons: {
-    icon: [
-      {
-        url: "/icon-light-32x32.png",
-        media: "(prefers-color-scheme: light)",
-      },
-      {
-        url: "/icon-dark-32x32.png",
-        media: "(prefers-color-scheme: dark)",
-      },
-      {
-        url: "/icon.svg",
-        type: "image/svg+xml",
-      },
-    ],
-    apple: "/apple-icon.png",
+    icon: "/generative-audio-assets/icon.svg",
   },
 }
 
