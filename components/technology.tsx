@@ -1,4 +1,4 @@
-import { Code, AudioWaveform as Waveform, ImageIcon, ArrowRight } from "lucide-react"
+import { Code, AudioWaveform as Waveform, ImageIcon, ArrowRight, FileAudio } from "lucide-react"
 
 const pipelineSteps = [
   {
@@ -36,6 +36,11 @@ const technologies = [
     icon: ImageIcon,
     category: "Wizualizacja",
     tools: ["Astrofox", "Audio-reactive video"],
+  },
+  {
+    icon: FileAudio,
+    category: "Narzędzia wspierające",
+    tools: ["ASR (transkrypcja)", "Basic Pitch (audio-to-MIDI)"],
   },
 ]
 
@@ -75,7 +80,7 @@ export function Technology() {
         {/* Detailed steps */}
         <div className="grid gap-8 lg:grid-cols-2 mb-16">
           <div>
-            <h3 className="text-xl font-semibold text-foreground mb-6">Narzędzia w pipeline</h3>
+            <h3 className="text-xl font-semibold text-foreground mb-6">Narzędzia pipeline i analizy</h3>
             <div className="grid gap-4 sm:grid-cols-2">
               {technologies.map((tech, index) => (
                 <div key={index} className="rounded-lg border border-border bg-card p-6">

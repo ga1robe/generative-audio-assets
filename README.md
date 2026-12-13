@@ -71,6 +71,10 @@ Demucs --> LMMS --> Astrofox
 - **Production:** LMMS
 - **Visualization:** Astrofox
 
+### Supporting analysis tools
+
+ASR can transcribe vocals, and Basic Pitch can convert melodic audio to MIDI when a project needs those additional analysis steps. They support the workflow but are not part of the three main pipeline stages listed above.
+
 The [audio-automation-toolkit](https://github.com/ga1robe/audio-automation-toolkit) contains additional implementation details and optional automation utilities.
 
 ---
