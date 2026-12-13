@@ -21,7 +21,7 @@ export function Hero() {
           </h1>
 
           <p className="mb-8 text-lg text-muted-foreground sm:text-xl text-balance">
-            Gotowe assety dźwiękowe dla twórców gier, wideo i projektów interaktywnych. Pętle audio dłuższe niż 150 sekund w trzech wariantach: Explorer, Battle i Ambient, a także MIDI i wizualizacje.
+            Gotowe assety dźwiękowe i zautomatyzowane workflowy dla twórców gier, wideo i projektów interaktywnych. Pętle audio dłuższe niż 150 sekund (Explorer, Battle, Ambient), pliki MIDI i wizualizacje.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">

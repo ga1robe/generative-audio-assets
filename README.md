@@ -2,13 +2,14 @@
 
 Ready-to-use generative audio assets for game, video, and interactive media creators. The collection includes sound loops longer than 150 seconds, MIDI files, visualizations, project files, and automation scripts for Explorer, Battle, and Ambient scenes.
 
-The assets are prepared through a three-stage pipeline: Demucs separates source audio into stems, LMMS is used for production, and Astrofox creates audio visualizations. This repository packages and presents the resulting materials as ready-to-use asset packs.
+The main production pipeline has three stages: [Demucs](https://github.com/facebookresearch/demucs) separates audio into stems, [LMMS](https://github.com/LMMS/lmms) handles music production, and [Astrofox](https://github.com/astrofox-io/astrofox) creates audio visualizations. Supporting analysis tools include [ASR (Whisper)](https://github.com/openai/whisper) and [Basic Pitch](https://github.com/spotify/basic-pitch). This repository packages and presents the resulting materials as ready-to-use asset packs.
 
 | Parameter | Value |
 | --- | --- |
 | Loop length | More than 150 seconds |
 | Scene types | Explorer / Battle / Ambient |
-| Pipeline stages | Demucs, LMMS, Astrofox |
+| Main pipeline stages | Demucs, LMMS, Astrofox |
+| Supporting analysis | ASR (Whisper/faster-whisper), Basic Pitch |
 | Code license | MIT (code and scripts only) |
 | Asset license | Separate commercial license |
 
@@ -51,7 +52,7 @@ Output formats:
 
 ## Technical Pipeline
 
-The audio production pipeline has three stages:
+The main audio production pipeline is:
 
 ```text
 Demucs --> LMMS --> Astrofox
@@ -61,9 +62,9 @@ Demucs --> LMMS --> Astrofox
 
 | # | Tool | Role | Description |
 | --- | --- | --- | --- |
-| 1 | **Demucs** | Stem separation | Separate source audio into stems for further production |
-| 2 | **LMMS** | Production | Arrange, layer instruments, and mix audio |
-| 3 | **Astrofox** | Visualization | Create visualizations for audio |
+| 1 | **[Demucs](https://github.com/facebookresearch/demucs)** | Stem separation | Separate source audio into stems for production |
+| 2 | **[LMMS](https://github.com/LMMS/lmms)** | Production | Arrange, layer instruments, and prepare mixes |
+| 3 | **[Astrofox](https://github.com/astrofox-io/astrofox)** | Visualization | Generate audio visualizations |
 
 ### Tool categories
 
@@ -73,9 +74,10 @@ Demucs --> LMMS --> Astrofox
 
 ### Supporting analysis tools
 
-ASR can transcribe vocals, and Basic Pitch can convert melodic audio to MIDI when a project needs those additional analysis steps. They support the workflow but are not part of the three main pipeline stages listed above.
+- **[ASR (Whisper)](https://github.com/openai/whisper)** or [faster-whisper](https://github.com/SYSTRAN/faster-whisper) can transcribe vocals.
+- **[Basic Pitch](https://github.com/spotify/basic-pitch)** can convert melodic audio to MIDI.
 
-The [audio-automation-toolkit](https://github.com/ga1robe/audio-automation-toolkit) contains additional implementation details and optional automation utilities.
+These are optional supporting tools, not additional stages in the three-step production pipeline. See [audio-automation-toolkit](https://github.com/ga1robe/audio-automation-toolkit) for related automation details.
 
 ---
 
@@ -152,7 +154,7 @@ Demo includes MP3; Standard includes MP3/WAV; Pro includes MP3/WAV + MP4, with a
 
 **How does the pipeline work?**
 
-The three stages are Demucs for stem separation, LMMS for production, and Astrofox for audio visualization.
+Demucs separates stems, LMMS is used for production, and Astrofox creates audio visualizations. ASR and Basic Pitch are available as optional supporting analysis tools.
 
 **What are the 150-second scenes?**
 

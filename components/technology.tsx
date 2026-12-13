@@ -1,46 +1,69 @@
-import { Code, AudioWaveform as Waveform, ImageIcon, ArrowRight, FileAudio } from "lucide-react"
+import {
+  Code,
+  AudioWaveform as Waveform,
+  ImageIcon,
+  ArrowRight,
+  FileAudio,
+  type LucideIcon,
+} from "lucide-react"
 
 const pipelineSteps = [
   {
     step: 1,
     name: "Demucs",
+    href: "https://github.com/facebookresearch/demucs",
     description: "Separacja źródłowego audio na stemsy do dalszej pracy",
     category: "Separacja audio",
   },
   {
     step: 2,
     name: "LMMS",
+    href: "https://github.com/LMMS/lmms",
     description: "Aranżacja, layering instrumentów i miksowanie",
     category: "Produkcja",
   },
   {
     step: 3,
     name: "Astrofox",
+    href: "https://github.com/astrofox-io/astrofox",
     description: "Tworzenie wizualizacji audio i animowanego waveformu",
     category: "Wizualizacja",
   },
 ]
 
-const technologies = [
+const technologies: { icon: LucideIcon; category: string; tools: { name: string; href?: string }[] }[] = [
   {
     icon: Waveform,
     category: "Separacja audio",
-    tools: ["Demucs", "Separacja na stemsy"],
+    tools: [
+      { name: "Demucs", href: "https://github.com/facebookresearch/demucs" },
+      { name: "Separacja na stemsy" },
+    ],
   },
   {
     icon: Code,
     category: "Produkcja",
-    tools: ["LMMS", "Aranżacja i miksowanie"],
+    tools: [
+      { name: "LMMS", href: "https://github.com/LMMS/lmms" },
+      { name: "Aranżacja i miksowanie" },
+    ],
   },
   {
     icon: ImageIcon,
     category: "Wizualizacja",
-    tools: ["Astrofox", "Audio-reactive video"],
+    tools: [
+      { name: "Astrofox", href: "https://github.com/astrofox-io/astrofox" },
+      { name: "Audio-reactive video" },
+    ],
   },
   {
     icon: FileAudio,
     category: "Narzędzia wspierające",
-    tools: ["ASR (transkrypcja)", "Basic Pitch (audio-to-MIDI)"],
+    tools: [
+      { name: "ASR (Whisper)", href: "https://github.com/openai/whisper" },
+      { name: "faster-whisper", href: "https://github.com/SYSTRAN/faster-whisper" },
+      { name: "Basic Pitch", href: "https://github.com/spotify/basic-pitch" },
+    ],
   },
 ]
 
@@ -66,7 +89,14 @@ export function Technology() {
                   <div className="flex h-12 w-12 items-center justify-center rounded-full bg-accent/15 text-accent font-bold text-sm border border-accent/30">
                     {step.step}
                   </div>
-                  <span className="mt-2 text-xs font-semibold text-foreground whitespace-nowrap">{step.name}</span>
+                  <a
+                    href={step.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 text-xs font-semibold text-foreground underline decoration-accent/60 underline-offset-4 hover:text-accent whitespace-nowrap"
+                  >
+                    {step.name}
+                  </a>
                   <span className="text-[10px] text-muted-foreground">{step.category}</span>
                 </div>
                 {index < pipelineSteps.length - 1 && (
@@ -80,7 +110,7 @@ export function Technology() {
         {/* Detailed steps */}
         <div className="grid gap-8 lg:grid-cols-2 mb-16">
           <div>
-            <h3 className="text-xl font-semibold text-foreground mb-6">Narzędzia pipeline i analizy</h3>
+            <h3 className="text-xl font-semibold text-foreground mb-6">Etapy pipeline i narzędzia wspierające</h3>
             <div className="grid gap-4 sm:grid-cols-2">
               {technologies.map((tech, index) => (
                 <div key={index} className="rounded-lg border border-border bg-card p-6">
@@ -88,7 +118,20 @@ export function Technology() {
                   <div className="font-semibold text-card-foreground mb-2">{tech.category}</div>
                   <div className="text-sm text-muted-foreground space-y-1">
                     {tech.tools.map((tool, idx) => (
-                      <div key={idx}>{tool}</div>
+                      <div key={idx}>
+                        {tool.href ? (
+                          <a
+                            href={tool.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="underline decoration-accent/60 underline-offset-4 hover:text-accent"
+                          >
+                            {tool.name}
+                          </a>
+                        ) : (
+                          tool.name
+                        )}
+                      </div>
                     ))}
                   </div>
                 </div>
@@ -105,7 +148,14 @@ export function Technology() {
                     {step.step}
                   </div>
                   <div className="pt-0.5">
-                    <div className="text-foreground font-medium">{step.name}</div>
+                    <a
+                      href={step.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-foreground font-medium underline decoration-accent/60 underline-offset-4 hover:text-accent"
+                    >
+                      {step.name}
+                    </a>
                     <div className="text-sm text-muted-foreground">{step.description}</div>
                   </div>
                 </div>

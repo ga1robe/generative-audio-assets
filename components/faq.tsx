@@ -4,7 +4,7 @@ const faqs = [
   {
     question: "Czy projekt jest open source?",
     answer:
-      "Tak! Kod źródłowy i konfiguracja projektu są dostępne na GitHub: github.com/ga1robe/generative-audio-assets. Możesz forkować, modyfikować i używać ich we własnych projektach.",
+      "Tak! Caly kod zrodlowy, skrypty Python i konfiguracja pipeline sa dostepne na GitHub: github.com/ga1robe/generative-audio-assets. Mozesz forkowac, modyfikowac i uzywac we wlasnych projektach.",
   },
   {
     question: "W jakich formatach dostarczane sa pliki?",
@@ -14,12 +14,12 @@ const faqs = [
   {
     question: "Jak działa pipeline Demucs → LMMS → Astrofox?",
     answer:
-      "Demucs rozdziela audio na stemsy, LMMS służy do aranżacji i miksowania, a Astrofox tworzy wizualizację audio.",
+      "Demucs rozdziela audio na stemsy, LMMS służy do aranżacji i miksowania, a Astrofox tworzy wizualizacje. W razie potrzeby ASR transkrybuje wokale, a Basic Pitch konwertuje melodię na MIDI.",
   },
   {
     question: "Czym są pętle audio i typy scen?",
     answer:
-      "Każdy asset to pętla audio dłuższa niż 150 sekund, przygotowana do ponownego odtwarzania. Trzy typy scen: Explorer (eksploracja), Battle (walka) i Ambient (atmosfera).",
+      "Każdy asset to pętla audio dłuższa niż 150 sekund, przygotowana do ponownego odtwarzania. Trzy typy scen: Explorer (eksploracja, spokojne tempo), Battle (walka, dynamiczne), Ambient (otoczenie, atmosferyczne).",
   },
   {
     question: "Jak dzialaja integracje Notion / Google Sheets / Discord?",
