@@ -17,9 +17,9 @@ export function CaseStudy() {
             <div className="mb-8">
               <h3 className="text-xl font-semibold text-card-foreground mb-4">Projekt: Fantasy RPG "Shadow Realm"</h3>
               <p className="text-muted-foreground leading-relaxed">
-                Studio indie potrzebowalo szybkiego wdrozenia audio dla prototypu gry. Pipeline dostarczyl 3 sceny muzyczne
-                (Explorer, Battle, Ambient) jako pętle 33s, pelne pliki MIDI dla dalszej edycji oraz skrypt Python automatyzujacy
-                eksport do roznych formatow przez ffmpeg.
+                Studio indie potrzebowało szybkiego wdrożenia audio dla prototypu gry. Pipeline obejmował separację stemów
+                w Demucs, produkcję w LMMS i wizualizację w Astrofox, dostarczając trzy sceny muzyczne (Explorer, Battle,
+                Ambient) jako pętle dłuższe niż 150 sekund.
               </p>
             </div>
 
@@ -39,8 +39,8 @@ export function CaseStudy() {
                   <Zap className="h-5 w-5" />
                 </div>
                 <div>
-                  <div className="font-semibold text-card-foreground">Automatyzacja</div>
-                  <div className="text-sm text-muted-foreground">Skrypt Python + ffmpeg</div>
+                  <div className="font-semibold text-card-foreground">Pipeline</div>
+                  <div className="text-sm text-muted-foreground">Demucs → LMMS → Astrofox</div>
                 </div>
               </div>
 

@@ -4,22 +4,22 @@ const faqs = [
   {
     question: "Czy projekt jest open source?",
     answer:
-      "Tak! Caly kod zrodlowy, skrypty Python i konfiguracja pipeline sa dostepne na GitHub: github.com/ga1robe/generative-audio-assets. Mozesz forkowac, modyfikowac i uzywac we wlasnych projektach.",
+      "Tak! Kod źródłowy i konfiguracja projektu są dostępne na GitHub: github.com/ga1robe/generative-audio-assets. Możesz forkować, modyfikować i używać ich we własnych projektach.",
   },
   {
     question: "W jakich formatach dostarczane sa pliki?",
     answer:
-      "Audio: MP3 (320kbps) i WAV (44.1kHz, 16-bit). Pliki MIDI dla kazdej sciezki. Video: MP4 (1080p, H.264). Projekty: LMMS (.mmpz). Grafiki: PNG z przezroczystym tlem.",
+      "Demo: MP3. Standard: MP3/WAV. Pro: MP3/WAV + MP4, a projekt LMMS jest opcjonalny.",
   },
   {
-    question: "Jak dziala pipeline UDIO → ffmpeg → Python?",
+    question: "Jak działa pipeline Demucs → LMMS → Astrofox?",
     answer:
-      "Pipeline sklada sie z 7 etapow: UDIO generuje surowe audio AI, Vocal Remover izoluje instrumenty, Basic Pitch konwertuje do MIDI, LMMS sluzy do aranzacji, Astrofox generuje wizualizacje, ffmpeg laczy audio z video, a skrypty Python automatyzuja caly proces.",
+      "Demucs rozdziela audio na stemsy, LMMS służy do aranżacji i miksowania, a Astrofox tworzy wizualizację audio.",
   },
   {
-    question: "Czym sa petla 33s i typy scen?",
+    question: "Czym są pętle audio i typy scen?",
     answer:
-      "Kazdy asset to petla audio o dlugosci 33 sekund, zoptymalizowana do loopowania. Trzy typy scen: Explorer (eksploracja, spokojne tempo), Battle (walka, dynamiczne), Ambient (otoczenie, atmosferyczne).",
+      "Każdy asset to pętla audio dłuższa niż 150 sekund, przygotowana do ponownego odtwarzania. Trzy typy scen: Explorer (eksploracja), Battle (walka) i Ambient (atmosfera).",
   },
   {
     question: "Jak dzialaja integracje Notion / Google Sheets / Discord?",
