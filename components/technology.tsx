@@ -3,7 +3,6 @@ import {
   Code,
   AudioWaveform as Waveform,
   ImageIcon,
-  ArrowRight,
   type LucideIcon,
 } from "lucide-react"
 
@@ -18,22 +17,29 @@ const pipelineSteps = [
   {
     step: 2,
     name: "Analysis",
-    description: "Opcjonalna transkrypcja i konwersja melodii do MIDI; spektrogram do analizy audio w razie potrzeby",
-    category: "Analiza (opcjonalna)",
+    description: "Transkrypcja wokali do plików .txt, .json i .srt; opcjonalne obrazy spektrogramów dla każdego stema",
+    category: "Analiza audio",
   },
   {
     step: 3,
+    name: "Basic Pitch",
+    href: "https://github.com/spotify/basic-pitch",
+    description: "Konwersja melodii z audio do MIDI",
+    category: "Audio-to-MIDI",
+  },
+  {
+    step: 4,
     name: "LMMS",
     href: "https://github.com/LMMS/lmms",
     description: "Aranżacja, layering instrumentów i miksowanie",
     category: "Produkcja",
   },
   {
-    step: 4,
-    name: "Astrofox",
+    step: 5,
+    name: "Astrofox (Pro)",
     href: "https://github.com/astrofox-io/astrofox",
-    description: "Tworzenie wizualizacji audio i animowanego waveformu",
-    category: "Wizualizacja",
+    description: "Tworzenie wizualizacji audio i pliku manifest.json w pakiecie Pro",
+    category: "Wizualizacja (Pro)",
   },
 ]
 
@@ -48,6 +54,23 @@ const technologies: { icon: LucideIcon; category: string; tools: { name: string;
   },
   {
     icon: Code,
+    category: "Analiza audio",
+    tools: [
+      { name: "ASR (Whisper)", href: "https://github.com/openai/whisper" },
+      { name: "faster-whisper", href: "https://github.com/SYSTRAN/faster-whisper" },
+      { name: "Spektrogramy (opcjonalnie)" },
+    ],
+  },
+  {
+    icon: Waveform,
+    category: "Konwersja audio do MIDI",
+    tools: [
+      { name: "Basic Pitch", href: "https://github.com/spotify/basic-pitch" },
+      { name: "Konwersja melodii do MIDI" },
+    ],
+  },
+  {
+    icon: Code,
     category: "Produkcja",
     tools: [
       { name: "LMMS", href: "https://github.com/LMMS/lmms" },
@@ -58,8 +81,8 @@ const technologies: { icon: LucideIcon; category: string; tools: { name: string;
     icon: ImageIcon,
     category: "Wizualizacja",
     tools: [
-      { name: "Astrofox", href: "https://github.com/astrofox-io/astrofox" },
-      { name: "Audio-reactive video" },
+      { name: "Astrofox (Pro)", href: "https://github.com/astrofox-io/astrofox" },
+      { name: "Wizualizacje audio i manifest.json" },
     ],
   },
 ]
@@ -73,7 +96,7 @@ export function Technology() {
             Pipeline techniczny
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            Trzy główne etapy produkcji z opcjonalną analizą audio
+            Demucs, analiza audio, konwersja MIDI i produkcja; wizualizacje Astrofox w pakiecie Pro
           </p>
         </div>
 
@@ -132,16 +155,7 @@ export function Technology() {
                         >
                           faster-whisper
                         </a>
-                        {" / "}
-                        <a
-                          href="https://github.com/spotify/basic-pitch"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-accent underline underline-offset-4 hover:text-accent/80"
-                        >
-                          Basic Pitch
-                        </a>
-                        <span> — opcjonalna transkrypcja i audio-to-MIDI.</span>
+                        <span> — opcjonalna transkrypcja wokali.</span>
                       </td>
                     </tr>
                   )}
@@ -149,37 +163,6 @@ export function Technology() {
               ))}
             </tbody>
           </table>
-        </div>
-
-        {/* Pipeline flow */}
-        <div className="mx-auto max-w-4xl mb-16">
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            {pipelineSteps.map((step, index) => (
-              <div key={step.step} className="flex items-center gap-3">
-                <div className="flex flex-col items-center">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-accent/15 text-accent font-bold text-sm border border-accent/30">
-                    {step.step}
-                  </div>
-                  {step.href ? (
-                    <a
-                      href={step.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-2 text-xs font-semibold text-foreground underline decoration-accent/60 underline-offset-4 hover:text-accent whitespace-nowrap"
-                    >
-                      {step.name}
-                    </a>
-                  ) : (
-                    <span className="mt-2 text-xs font-semibold text-foreground whitespace-nowrap">{step.name}</span>
-                  )}
-                  <span className="text-[10px] text-muted-foreground">{step.category}</span>
-                </div>
-                {index < pipelineSteps.length - 1 && (
-                  <ArrowRight className="h-4 w-4 text-accent/50 flex-shrink-0 mt-[-1rem]" />
-                )}
-              </div>
-            ))}
-          </div>
         </div>
 
         {/* Detailed steps */}
@@ -245,7 +228,7 @@ export function Technology() {
 
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-muted-foreground leading-relaxed">
-            Cały pipeline jest open source i dostępny na{" "}
+            Kod pipeline jest dostępny na{" "}
             <a
               href="https://github.com/ga1robe/generative-audio-assets"
               target="_blank"
@@ -254,7 +237,7 @@ export function Technology() {
             >
               GitHub
             </a>
-            . Pipeline łączy separację stemów, produkcję muzyczną i wizualizację audio.
+            . Etapy to Demucs, Analysis, Basic Pitch i LMMS; Astrofox tworzy wizualizacje w pakiecie Pro.
           </p>
         </div>
       </div>

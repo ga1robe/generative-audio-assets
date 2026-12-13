@@ -12,9 +12,9 @@ const faqs = [
       "Demo: MP3. Standard: MP3/WAV. Pro: MP3/WAV + MP4, a projekt LMMS jest opcjonalny.",
   },
   {
-    question: "Jak działa pipeline Demucs → LMMS → Astrofox?",
+    question: "Jak działa pipeline audio?",
     answer:
-      "Demucs rozdziela audio na stemsy, opcjonalna analiza może użyć ASR do transkrypcji wokali i Basic Pitch do konwersji melodii na MIDI, LMMS służy do produkcji, a Astrofox do wizualizacji. Spektrogram jest opcjonalnym narzędziem analizy.",
+      "Demucs rozdziela audio na stemsy. Analysis może tworzyć transkrypcje wokali w formatach .txt, .json i .srt, a opcjonalnie obrazy spektrogramów dla każdego stema. Basic Pitch konwertuje melodię na MIDI, LMMS służy do produkcji, a Astrofox tworzy wizualizacje w pakiecie Pro.",
   },
   {
     question: "Czym są pętle audio i typy scen?",

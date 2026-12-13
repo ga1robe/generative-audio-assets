@@ -2,14 +2,14 @@
 
 Ready-to-use generative audio assets for game, video, and interactive media creators. The collection includes sound loops longer than 150 seconds, MIDI files, visualizations, project files, and automation scripts for Explorer, Battle, and Ambient scenes.
 
-The production pipeline uses [Demucs](https://github.com/facebookresearch/demucs) for stem separation, optional analysis tools for transcription and MIDI conversion, [LMMS](https://github.com/LMMS/lmms) for music production, and [Astrofox](https://github.com/astrofox-io/astrofox) for audio visualizations. This repository packages and presents the resulting materials as ready-to-use asset packs.
+The production pipeline runs Demucs, Analysis, Basic Pitch, and LMMS in order, followed by Astrofox in the Pro package. Analysis can create vocal transcripts in `.txt`, `.json`, and `.srt` formats, as well as optional spectrogram images for each stem. Basic Pitch converts melodic audio to MIDI. Astrofox creates visualizations and, in Pro, a `manifest.json`.
 
 | Parameter | Value |
 | --- | --- |
 | Loop length | More than 150 seconds |
 | Scene types | Explorer / Battle / Ambient |
-| Pipeline stages | Demucs, optional Analysis, LMMS, Astrofox |
-| Supporting analysis | ASR (Whisper/faster-whisper), Basic Pitch |
+| Pipeline stages | Demucs, Analysis, Basic Pitch, LMMS, Astrofox (Pro) |
+| Supporting analysis | ASR (Whisper/faster-whisper), optional spectrograms |
 | Code license | MIT (code and scripts only) |
 | Asset license | Separate commercial license |
 
@@ -52,29 +52,28 @@ Output formats:
 
 ## Technical Pipeline
 
-The audio production pipeline is:
-
-```text
-Demucs --> Analysis (optional) --> LMMS --> Astrofox
-```
+Pipeline stages in order: Demucs, Analysis, Basic Pitch, LMMS, and Astrofox (Pro only).
 
 ### Pipeline stages
 
 | # | Tool | Role | Description |
 | --- | --- | --- | --- |
 | 1 | **[Demucs](https://github.com/facebookresearch/demucs)** | Stem separation | Separate source audio into stems for production |
-| Supporting analysis tools | **[ASR (Whisper)](https://github.com/openai/whisper)**, [faster-whisper](https://github.com/SYSTRAN/faster-whisper), [Basic Pitch](https://github.com/spotify/basic-pitch) | Transcription and audio-to-MIDI | Optional tools for vocal transcription and melodic audio-to-MIDI |
-| 2 | **Analysis** (optional) | Audio analysis | ASR transcription, Basic Pitch MIDI conversion, and optional spectrogram inspection |
-| 3 | **[LMMS](https://github.com/LMMS/lmms)** | Production | Arrange, layer instruments, and prepare mixes |
-| 4 | **[Astrofox](https://github.com/astrofox-io/astrofox)** | Visualization | Generate audio visualizations |
+| Supporting analysis tools | **[ASR (Whisper)](https://github.com/openai/whisper)**, [faster-whisper](https://github.com/SYSTRAN/faster-whisper) | Vocal transcription | Optional transcription of vocals |
+| 2 | Analysis | Audio analysis | Create vocal transcripts in `.txt`, `.json`, and `.srt` formats. Spectrogram images for each stem are optional |
+| 3 | **[Basic Pitch](https://github.com/spotify/basic-pitch)** | Audio-to-MIDI | Convert melodic audio to MIDI |
+| 4 | **[LMMS](https://github.com/LMMS/lmms)** | Production | Arrange, layer instruments, and prepare mixes |
+| 5 | **[Astrofox](https://github.com/astrofox-io/astrofox)** (Pro) | Visualization | Generate audio visualizations and a `manifest.json` in the Pro package |
 
 ### Tool categories
 
 - **Stem separation:** Demucs
+- **Analysis:** ASR for vocals; optional spectrogram images for each stem
+- **Audio-to-MIDI:** Basic Pitch
 - **Production:** LMMS
-- **Visualization:** Astrofox
+- **Visualization:** Astrofox (Pro)
 
-ASR and Basic Pitch support the optional Analysis stage; they are not required for every asset. Spectrogram inspection is optional. See [audio-automation-toolkit](https://github.com/ga1robe/audio-automation-toolkit) for related automation details.
+ASR transcripts and spectrogram images are optional analysis outputs. See [audio-automation-toolkit](https://github.com/ga1robe/audio-automation-toolkit) for related automation details.
 
 ---
 
@@ -96,14 +95,7 @@ A free alternative to Zapier is under consideration for Discord notifications. S
 
 ### Data flow
 
-```text
-Audio automation toolkit
-  --> manifest.json
-  --> Python automation / local scripts
-       --> Notion (optional documentation)
-       --> Google Sheets (optional asset tracking)
-       --> Discord webhook (optional notifications)
-```
+The audio automation toolkit produces a `manifest.json`. Python automation and local scripts can use it for optional Notion documentation, Google Sheets asset tracking, and Discord webhook notifications.
 
 ---
 
@@ -151,7 +143,7 @@ Demo includes MP3; Standard includes MP3/WAV; Pro includes MP3/WAV + MP4, with a
 
 **How does the pipeline work?**
 
-Demucs separates stems, LMMS is used for production, and Astrofox creates audio visualizations. ASR and Basic Pitch are available as optional supporting analysis tools.
+Demucs separates stems. Analysis can create vocal transcripts and optional spectrograms; Basic Pitch converts melodic audio to MIDI. LMMS is used for production, and Astrofox creates visualizations in the Pro package.
 
 **What are the 150-second scenes?**
 

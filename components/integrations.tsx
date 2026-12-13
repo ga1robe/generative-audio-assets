@@ -1,5 +1,5 @@
 import { Card } from "@/components/ui/card"
-import { BookOpen, Table, MessageCircle, ArrowRight } from "lucide-react"
+import { BookOpen, Table, MessageCircle } from "lucide-react"
 
 const integrations = [
   {
@@ -67,33 +67,21 @@ export function Integrations() {
             ))}
           </div>
 
-          {/* Flow diagram */}
           <div className="mt-12 rounded-lg border border-border bg-card p-8">
-            <h3 className="text-lg font-semibold text-card-foreground mb-6 text-center">Przepływ danych</h3>
-            <div className="flex flex-wrap items-center justify-center gap-4 text-sm">
-              <div className="rounded-lg bg-accent/10 border border-accent/30 px-4 py-2 text-accent font-medium">
+            <h3 className="text-lg font-semibold text-card-foreground mb-4">Przepływ danych</h3>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              <a
+                href="https://github.com/ga1robe/audio-automation-toolkit"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent underline underline-offset-4 hover:text-accent/80"
+              >
                 Audio automation toolkit
-              </div>
-              <ArrowRight className="h-4 w-4 text-muted-foreground" />
-              <div className="rounded-lg bg-accent/10 border border-accent/30 px-4 py-2 text-accent font-medium">
-                manifest.json
-              </div>
-              <ArrowRight className="h-4 w-4 text-muted-foreground" />
-              <div className="rounded-lg bg-accent/10 border border-accent/30 px-4 py-2 text-accent font-medium">
-                Python automation
-              </div>
-              <ArrowRight className="h-4 w-4 text-muted-foreground" />
-              <div className="rounded-lg bg-accent/10 border border-accent/30 px-4 py-2 text-accent font-medium">
-                Notion / Sheets / Discord
-              </div>
-            </div>
-            <div className="flex items-center justify-center mt-4">
-              <div className="flex items-center gap-4 text-sm">
-                <div className="rounded-lg bg-muted border border-border px-4 py-2 text-muted-foreground font-medium">
-                  Integracje opcjonalne, nadal w fazie rozważań
-                </div>
-              </div>
-            </div>
+              </a>{" "}
+              tworzy plik <code>manifest.json</code>. Lokalne skrypty Python mogą użyć go do dokumentacji w Notion,
+              śledzenia assetów w Google Sheets i powiadomień Discord. Wszystkie integracje pozostają opcjonalne i są
+              rozważane.
+            </p>
           </div>
         </div>
       </div>
