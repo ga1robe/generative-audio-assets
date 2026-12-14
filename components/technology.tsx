@@ -11,78 +11,78 @@ const pipelineSteps = [
     step: 1,
     name: "Demucs",
     href: "https://github.com/facebookresearch/demucs",
-    description: "Separacja źródłowego audio na stemsy do dalszej pracy",
-    category: "Separacja audio",
+    description: "Separate source audio into stems for further production",
+    category: "Audio Separation",
   },
   {
     step: 2,
     name: "Analysis",
-    description: "Transkrypcja wokali do plików .txt, .json i .srt; opcjonalne obrazy spektrogramów dla każdego stema",
-    category: "Analiza audio",
+    description: "Transcribe vocals to .txt, .json, and .srt files; optional spectrogram images for each stem",
+    category: "Audio Analysis",
   },
   {
     step: 3,
     name: "Basic Pitch",
     href: "https://github.com/spotify/basic-pitch",
-    description: "Konwersja melodii z audio do MIDI",
+    description: "Convert melodies from audio to MIDI",
     category: "Audio-to-MIDI",
   },
   {
     step: 4,
     name: "LMMS",
     href: "https://github.com/LMMS/lmms",
-    description: "Aranżacja, layering instrumentów i miksowanie",
-    category: "Produkcja",
+    description: "Arrange, layer instruments, and mix",
+    category: "Production",
   },
   {
     step: 5,
     name: "Astrofox (Pro)",
     href: "https://github.com/astrofox-io/astrofox",
-    description: "Tworzenie wizualizacji audio i pliku manifest.json w pakiecie Pro",
-    category: "Wizualizacja (Pro)",
+    description: "Create audio visualizations and a manifest.json file in the Pro package",
+    category: "Visualization (Pro)",
   },
 ]
 
 const technologies: { icon: LucideIcon; category: string; tools: { name: string; href?: string }[] }[] = [
   {
     icon: Waveform,
-    category: "Separacja audio",
+    category: "Audio Separation",
     tools: [
       { name: "Demucs", href: "https://github.com/facebookresearch/demucs" },
-      { name: "Separacja na stemsy" },
+      { name: "Stem separation" },
     ],
   },
   {
     icon: Code,
-    category: "Analiza audio",
+    category: "Audio Analysis",
     tools: [
       { name: "ASR (Whisper)", href: "https://github.com/openai/whisper" },
       { name: "faster-whisper", href: "https://github.com/SYSTRAN/faster-whisper" },
-      { name: "Spektrogramy (opcjonalnie)" },
+      { name: "Spectrograms (optional)" },
     ],
   },
   {
     icon: Waveform,
-    category: "Konwersja audio do MIDI",
+    category: "Audio-to-MIDI Conversion",
     tools: [
       { name: "Basic Pitch", href: "https://github.com/spotify/basic-pitch" },
-      { name: "Konwersja melodii do MIDI" },
+      { name: "Melody-to-MIDI conversion" },
     ],
   },
   {
     icon: Code,
-    category: "Produkcja",
+    category: "Production",
     tools: [
       { name: "LMMS", href: "https://github.com/LMMS/lmms" },
-      { name: "Aranżacja i miksowanie" },
+      { name: "Arrangement and mixing" },
     ],
   },
   {
     icon: ImageIcon,
-    category: "Wizualizacja",
+    category: "Visualization",
     tools: [
       { name: "Astrofox (Pro)", href: "https://github.com/astrofox-io/astrofox" },
-      { name: "Wizualizacje audio i manifest.json" },
+      { name: "Audio visualizations and manifest.json" },
     ],
   },
 ]
@@ -93,10 +93,10 @@ export function Technology() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center mb-16">
           <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl text-balance">
-            Pipeline techniczny
+            Technical Pipeline
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            Demucs, analiza audio, konwersja MIDI i produkcja; wizualizacje Astrofox w pakiecie Pro
+            Demucs, audio analysis, MIDI conversion, and production; Astrofox visualizations in the Pro package
           </p>
         </div>
 
@@ -155,7 +155,7 @@ export function Technology() {
                         >
                           faster-whisper
                         </a>
-                        <span> — opcjonalna transkrypcja wokali.</span>
+                        <span> — optional vocal transcription.</span>
                       </td>
                     </tr>
                   )}
@@ -168,7 +168,7 @@ export function Technology() {
         {/* Detailed steps */}
         <div className="grid gap-8 lg:grid-cols-2 mb-16">
           <div>
-            <h3 className="text-xl font-semibold text-foreground mb-6">Etapy pipeline i narzędzia wspierające</h3>
+            <h3 className="text-xl font-semibold text-foreground mb-6">Pipeline Stages and Supporting Tools</h3>
             <div className="grid gap-4 sm:grid-cols-2">
               {technologies.map((tech, index) => (
                 <div key={index} className="rounded-lg border border-border bg-card p-6">
@@ -198,7 +198,7 @@ export function Technology() {
           </div>
 
           <div>
-            <h3 className="text-xl font-semibold text-foreground mb-6">Przebieg produkcji</h3>
+            <h3 className="text-xl font-semibold text-foreground mb-6">Production Workflow</h3>
             <div className="space-y-4">
               {pipelineSteps.map((step) => (
                 <div key={step.step} className="flex items-start gap-4">
@@ -228,7 +228,7 @@ export function Technology() {
 
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-muted-foreground leading-relaxed">
-            Kod pipeline jest dostępny na{" "}
+            The pipeline code is available on{" "}
             <a
               href="https://github.com/ga1robe/generative-audio-assets"
               target="_blank"
@@ -237,7 +237,7 @@ export function Technology() {
             >
               GitHub
             </a>
-            . Etapy to Demucs, Analysis, Basic Pitch i LMMS; Astrofox tworzy wizualizacje w pakiecie Pro.
+            . The stages are Demucs, Analysis, Basic Pitch, and LMMS; Astrofox creates visualizations in the Pro package.
           </p>
         </div>
       </div>

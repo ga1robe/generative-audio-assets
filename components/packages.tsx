@@ -5,37 +5,37 @@ import { Check, ArrowRight } from "lucide-react"
 const packages = [
   {
     name: "Demo",
-    price: "Darmowe",
-    description: "Szybkie użycie i test",
-    features: ["1 scena 150s+ (audio)", "Mini-grafika wizualizacji", "Format: MP3", "Natychmiastowy dostęp"],
-    cta: "Pobierz demo",
+    price: "Free",
+    description: "Quick use and testing",
+    features: ["1 scene 150s+ (audio)", "Mini visualization graphic", "Format: MP3", "Instant access"],
+    cta: "Get Demo",
     highlighted: false,
   },
   {
     name: "Standard",
     price: "399 PLN",
-    description: "Kompletny zestaw assetów",
+    description: "Complete asset set",
     features: [
-      "3 sceny (Explorer, Battle, Ambient)",
-      "Pliki MIDI + grafiki",
+      "3 scenes (Explorer, Battle, Ambient)",
+      "MIDI files + graphics",
       "Format: MP3/WAV",
-      "Dostawa w 48h",
+      "Delivery within 48 hours",
     ],
-    cta: "Zamów teraz",
+    cta: "Order Now",
     highlighted: true,
   },
   {
     name: "Pro",
     price: "799 PLN",
-    description: "Pełna automatyzacja",
+    description: "Full automation",
     features: [
-      "Wszystko z pakietu Standard",
-      "Format: MP3/WAV + MP4 + LMMS (opcjonalnie)",
-      "Skrypt automatyzujący (ffmpeg + Python)",
-      "Instrukcja wdrożenia",
-      "Wsparcie techniczne 30 dni",
+      "Everything in the Standard package",
+      "Format: MP3/WAV + MP4 + LMMS (optional)",
+      "Automation script (ffmpeg + Python)",
+      "Setup guide",
+      "30 days of technical support",
     ],
-    cta: "Wybierz Pro",
+    cta: "Choose Pro",
     highlighted: false,
   },
 ]
@@ -46,9 +46,9 @@ export function Packages() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center mb-16">
           <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl text-balance">
-            Przykładowe pakiety
+            Example Packages
           </h2>
-          <p className="mt-4 text-lg text-muted-foreground">Wybierz pakiet dopasowany do Twoich potrzeb</p>
+          <p className="mt-4 text-lg text-muted-foreground">Choose a package that fits your needs</p>
         </div>
 
         <div className="grid gap-8 lg:grid-cols-3">
@@ -60,7 +60,7 @@ export function Packages() {
               {pkg.highlighted && (
                 <div className="absolute -top-4 left-1/2 -translate-x-1/2">
                   <span className="inline-flex items-center rounded-full bg-accent px-4 py-1 text-sm font-medium text-accent-foreground">
-                    Najpopularniejszy
+                    Most Popular
                   </span>
                 </div>
               )}

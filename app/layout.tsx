@@ -4,9 +4,9 @@ import { Analytics } from "@vercel/analytics/next"
 import "./globals.css"
 
 export const metadata: Metadata = {
-  title: "Dźwięk i muzyka generatywna – gotowe assety i automatyzacja",
+  title: "Generative Audio and Music – Ready-to-Use Assets and Automation",
   description:
-    "Generatywne assety audio (Explorer, Battle, Ambient) przygotowane z użyciem Demucs, LMMS i Astrofox.",
+    "Generative audio assets (Explorer, Battle, Ambient) made with Demucs, LMMS, and Astrofox.",
   generator: "v0.app",
   icons: {
     icon: "/generative-audio-assets/icon.svg",
@@ -19,7 +19,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="pl" className="dark">
+    <html lang="en" className="dark">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

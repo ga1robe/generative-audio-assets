@@ -5,26 +5,26 @@ const integrations = [
   {
     icon: BookOpen,
     name: "Notion",
-    role: "Baza wiedzy",
+    role: "Knowledge Base",
     description:
-      "Opcjonalne miejsce na dokumentację pipeline, notatki z eksperymentów, szablony promptów i referencje techniczne.",
-    status: "Rozważana",
+      "An optional place for pipeline documentation, experiment notes, prompt templates, and technical references.",
+    status: "Under consideration",
   },
   {
     icon: Table,
     name: "Google Sheets",
-    role: "Tracking assetow",
+    role: "Asset Tracking",
     description:
-      "Opcjonalny rejestr nazwy pliku, typu sceny, etapu pipeline, formatu wyjściowego i daty modyfikacji; skrypty mogą aktualizować wiersze z manifestu.",
-    status: "Rozważana",
+      "An optional record of file name, scene type, pipeline stage, output format, and modification date; scripts can update rows from the manifest.",
+    status: "Under consideration",
   },
   {
     icon: MessageCircle,
     name: "Discord",
-    role: "Alerty i notyfikacje",
+    role: "Alerts and Notifications",
     description:
-      "Opcjonalne powiadomienia przez webhook o zakończeniu renderowania, błędach pipeline i nowych assetach. Możliwa integracja przez mały skrypt, n8n lub Make.",
-    status: "Rozważana",
+      "Optional webhook notifications for completed renders, pipeline errors, and new assets. Integration could use a small script, n8n, or Make.",
+    status: "Under consideration",
   },
 ]
 
@@ -34,10 +34,10 @@ export function Integrations() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center mb-16">
           <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl text-balance">
-            Integracje i automatyzacja
+            Integrations and Automation
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            Opcjonalne integracje oparte na wygenerowanym pliku manifest.json
+            Optional integrations based on the generated manifest.json file
           </p>
         </div>
 
@@ -68,7 +68,7 @@ export function Integrations() {
           </div>
 
           <div className="mt-12 rounded-lg border border-border bg-card p-8">
-            <h3 className="text-lg font-semibold text-card-foreground mb-4">Przepływ danych</h3>
+            <h3 className="text-lg font-semibold text-card-foreground mb-4">Data Flow</h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
               <a
                 href="https://github.com/ga1robe/audio-automation-toolkit"
@@ -78,9 +78,9 @@ export function Integrations() {
               >
                 Audio automation toolkit
               </a>{" "}
-              tworzy plik <code>manifest.json</code>. Lokalne skrypty Python mogą użyć go do dokumentacji w Notion,
-              śledzenia assetów w Google Sheets i powiadomień Discord. Wszystkie integracje pozostają opcjonalne i są
-              rozważane.
+              creates a <code>manifest.json</code> file. Local Python scripts can use it for Notion documentation,
+              asset tracking in Google Sheets, and Discord notifications. All integrations remain optional and are
+              under consideration.
             </p>
           </div>
         </div>

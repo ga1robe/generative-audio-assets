@@ -17,11 +17,11 @@ export function Hero() {
           </div>
 
           <h1 className="mb-6 text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl text-balance">
-            Dźwięk i muzyka generatywna — gotowe assety i automatyzacja
+            Generative Audio and Music — Ready-to-Use Assets and Automation
           </h1>
 
           <p className="mb-8 text-lg text-muted-foreground sm:text-xl text-balance">
-            Gotowe assety dźwiękowe i zautomatyzowane workflowy dla twórców gier, wideo i projektów interaktywnych. Pętle audio dłuższe niż 150 sekund (Explorer, Battle, Ambient), pliki MIDI i wizualizacje.
+            Ready-to-use audio assets and automated workflows for game, video, and interactive media creators. Audio loops longer than 150 seconds (Explorer, Battle, Ambient), MIDI files, and visualizations.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -32,12 +32,12 @@ export function Hero() {
             >
               <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 gap-2">
                 <Github className="h-5 w-5" />
-                Kod źródłowy na GitHub
+                Source Code on GitHub
               </Button>
             </a>
             <a href="#packages">
               <Button size="lg" variant="outline" className="bg-transparent">
-                Zobacz pakiety <ArrowRight className="ml-2 h-4 w-4" />
+                View Packages <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             </a>
           </div>
@@ -45,7 +45,7 @@ export function Hero() {
           <div className="mt-16 grid grid-cols-2 gap-8 md:grid-cols-4">
             <div>
               <div className="text-3xl font-bold text-accent">150s+</div>
-              <div className="text-sm text-muted-foreground">Pętle audio</div>
+              <div className="text-sm text-muted-foreground">Audio Loops</div>
             </div>
             <div>
               <div className="text-3xl font-bold text-accent">3</div>
@@ -53,7 +53,7 @@ export function Hero() {
             </div>
             <div>
               <div className="text-3xl font-bold text-accent">3</div>
-              <div className="text-sm text-muted-foreground">Etapy pipeline</div>
+              <div className="text-sm text-muted-foreground">Pipeline Stages</div>
             </div>
             <div>
               <div className="text-3xl font-bold text-accent">100%</div>

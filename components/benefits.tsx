@@ -4,23 +4,23 @@ import { Music, FileAudio, Cog, Zap } from "lucide-react"
 const benefits = [
   {
     icon: Music,
-    title: "Gotowe sceny 150s+",
-    description: "Explorer / Battle / Ambient — natychmiastowe użycie w Twoich projektach",
+    title: "Ready-to-Use 150s+ Scenes",
+    description: "Explorer / Battle / Ambient — ready to use in your projects",
   },
   {
     icon: FileAudio,
-    title: "Pełny pakiet plików",
-    description: "Demo: MP3; Standard: MP3/WAV; Pro: MP3/WAV + MP4, z opcjonalnym projektem LMMS",
+    title: "Complete File Package",
+    description: "Demo: MP3; Standard: MP3/WAV; Pro: MP3/WAV + MP4, with optional LMMS project",
   },
   {
     icon: Cog,
-    title: "Automatyzacja workflow",
-    description: "Skrypty Python + szczegółowa instrukcja wdrożenia",
+    title: "Workflow Automation",
+    description: "Python scripts + detailed setup guide",
   },
   {
     icon: Zap,
-    title: "Optymalizacja zasobów",
-    description: "Konfiguracja narzędzi: astrofox + htop monitoring",
+    title: "Resource Optimization",
+    description: "Tool configuration: astrofox + htop monitoring",
   },
 ]
 
@@ -29,8 +29,8 @@ export function Benefits() {
     <section id="benefits" className="py-20 lg:py-32 bg-muted/30">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center mb-16">
-          <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl text-balance">Co oferuję</h2>
-          <p className="mt-4 text-lg text-muted-foreground">Kompleksowe rozwiązania audio dla Twojego projektu</p>
+          <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl text-balance">What I Offer</h2>
+          <p className="mt-4 text-lg text-muted-foreground">Complete audio solutions for your project</p>
         </div>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">

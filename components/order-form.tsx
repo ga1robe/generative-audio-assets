@@ -30,8 +30,8 @@ export function OrderForm() {
     <section id="order" className="py-20 lg:py-32">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center mb-16">
-          <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl text-balance">Jak zamówić</h2>
-          <p className="mt-4 text-lg text-muted-foreground">Wypełnij brief i otrzymaj wycenę w 24h</p>
+          <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl text-balance">How to Order</h2>
+          <p className="mt-4 text-lg text-muted-foreground">Fill out the brief and receive a quote within 24 hours</p>
         </div>
 
         <div className="mx-auto max-w-2xl">
@@ -39,7 +39,7 @@ export function OrderForm() {
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid gap-6 sm:grid-cols-2">
                 <div className="space-y-2">
-                  <Label htmlFor="name">Imię i nazwisko</Label>
+                  <Label htmlFor="name">Full name</Label>
                   <Input
                     id="name"
                     placeholder="Jan Kowalski"
@@ -61,10 +61,10 @@ export function OrderForm() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="projectType">Typ projektu</Label>
+                <Label htmlFor="projectType">Project type</Label>
                 <Input
                   id="projectType"
-                  placeholder="np. Gra indie RPG, Reklama produktu"
+                  placeholder="e.g. Indie RPG, Product advertisement"
                   value={formData.projectType}
                   onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
                 />
@@ -72,10 +72,10 @@ export function OrderForm() {
 
               <div className="grid gap-6 sm:grid-cols-2">
                 <div className="space-y-2">
-                  <Label htmlFor="mood">Preferowany nastrój</Label>
+                  <Label htmlFor="mood">Preferred mood</Label>
                   <Input
                     id="mood"
-                    placeholder="np. Epicki, Mroczny, Energiczny"
+                    placeholder="e.g. Epic, Dark, Energetic"
                     value={formData.mood}
                     onChange={(e) => setFormData({ ...formData, mood: e.target.value })}
                   />
@@ -85,7 +85,7 @@ export function OrderForm() {
                   <Label htmlFor="tempo">Tempo (BPM)</Label>
                   <Input
                     id="tempo"
-                    placeholder="np. 120-140"
+                    placeholder="e.g. 120-140"
                     value={formData.tempo}
                     onChange={(e) => setFormData({ ...formData, tempo: e.target.value })}
                   />
@@ -93,7 +93,7 @@ export function OrderForm() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="deadline">Termin realizacji</Label>
+                <Label htmlFor="deadline">Deadline</Label>
                 <Input
                   id="deadline"
                   type="date"
@@ -103,10 +103,10 @@ export function OrderForm() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="details">Dodatkowe informacje</Label>
+                <Label htmlFor="details">Additional information</Label>
                 <Textarea
                   id="details"
-                  placeholder="Opisz swoje potrzeby, preferencje dotyczące formatów, czy potrzebujesz automatyzacji..."
+                  placeholder="Describe your needs, format preferences, and whether you need automation..."
                   rows={5}
                   value={formData.details}
                   onChange={(e) => setFormData({ ...formData, details: e.target.value })}
@@ -114,12 +114,12 @@ export function OrderForm() {
               </div>
 
               <Button type="submit" size="lg" className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
-                Wyślij brief
+                Send Brief
                 <Send className="ml-2 h-4 w-4" />
               </Button>
 
               <p className="text-xs text-center text-muted-foreground">
-                Odpowiemy w ciągu 24h z propozycją pakietu i wyceną
+                We will reply within 24 hours with a package proposal and quote
               </p>
             </form>
           </Card>
