@@ -5,17 +5,17 @@ const scenes = [
   {
     icon: Compass,
     name: "Explorer",
-    description: "Spokojna, przestrzenna muzyka do eksploracji, menu i dialogów.",
+    description: "Calm, spacious music for exploration, menus, and dialogue.",
   },
   {
     icon: Swords,
     name: "Battle",
-    description: "Dynamiczna, energetyczna muzyka do walki i scen akcji.",
+    description: "Dynamic, energetic music for combat and action scenes.",
   },
   {
     icon: Cloud,
     name: "Ambient",
-    description: "Atmosferyczne tło do cutscenek, ekranów ładowania i otoczenia.",
+    description: "Atmospheric background music for cutscenes, loading screens, and environments.",
   },
 ]
 
@@ -23,17 +23,17 @@ const deliverables = [
   {
     icon: FileAudio,
     name: "Audio",
-    description: "MP3 (320 kbps) i WAV (44,1 kHz / 16-bit), zależnie od pakietu.",
+    description: "MP3 (320 kbps) and WAV (44.1 kHz / 16-bit), depending on the package.",
   },
   {
     icon: Music2,
-    name: "MIDI i projekty",
-    description: "Pliki MIDI poszczególnych stemów; projekt LMMS (.mmpz) opcjonalnie w Pro.",
+    name: "MIDI and Projects",
+    description: "MIDI files for individual stems; LMMS project (.mmpz) optional in Pro.",
   },
   {
     icon: Image,
-    name: "Grafiki i wideo",
-    description: "Grafiki PNG, także z przezroczystym tłem; MP4 (1080p, H.264) w pakiecie Pro.",
+    name: "Graphics and Video",
+    description: "PNG graphics, including transparent backgrounds; MP4 (1080p, H.264) in the Pro package.",
   },
 ]
 
@@ -43,10 +43,10 @@ export function Assets() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center mb-16">
           <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl text-balance">
-            Assety audio
+            Audio Assets
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            Pętle dłuższe niż 150 sekund, przygotowane do ponownego użycia w grach, filmach i projektach interaktywnych.
+            Loops longer than 150 seconds, prepared for reuse in games, films, and interactive projects.
           </p>
         </div>
 

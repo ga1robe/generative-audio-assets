@@ -4,23 +4,23 @@ import { User, Wrench, Brain, Music } from "lucide-react"
 const traits = [
   {
     icon: User,
-    label: "ISTP (Wirtuoz)",
-    description: "Praktyk, który woli działanie od teorii. Myers-Briggs: ISTP-A.",
+    label: "ISTP (Virtuoso)",
+    description: "A practical person who prefers action to theory. Myers-Briggs: ISTP-A.",
   },
   {
     icon: Brain,
-    label: "Introwertyk + AQ",
-    description: "Wewnętrzna motywacja, głęboka koncentracja i analityczne podejście do problemów.",
+    label: "Introvert + AQ",
+    description: "Internal motivation, deep concentration, and an analytical approach to problems.",
   },
   {
     icon: Music,
-    label: "Muzyk / Terapeuta",
-    description: "Łączenie muzyki z terapią dźwiękiem i technologią generatywną.",
+    label: "Musician / Therapist",
+    description: "Combining music with sound therapy and generative technology.",
   },
   {
     icon: Wrench,
     label: "AI-tool enthusiast",
-    description: "Automatyzacja workflow przy pomocy AI, Python, Dockera, ffmpeg i narzędzi danych.",
+    description: "Workflow automation with AI, Python, Docker, ffmpeg, and data tools.",
   },
 ]
 
@@ -29,22 +29,22 @@ export function AboutMe() {
     <section id="about" className="py-20 lg:py-32">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center mb-16">
-          <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl text-balance">O mnie</h2>
+          <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl text-balance">About Me</h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            Muzyk, terapeuta i entuzjasta narzędzi AI w średnim wieku
+            A middle-aged musician, therapist, and AI-tool enthusiast
           </p>
         </div>
 
         <div className="mx-auto max-w-4xl">
           <Card className="bg-card p-8 lg:p-12 mb-8">
             <p className="text-muted-foreground leading-relaxed text-lg">
-              Jestem introwertykiem ISTP-A (Wirtuoz) w średnim wieku, który łączy pasję do muzyki z fascynacją narzędziami AI. Pracuję
-              jako terapeuta, a w wolnym czasie eksploruję generatywne audio i automatyzację workflow. Moje podejście
-              jest praktyczne i analityczne — wolę działający prototyp od długich dyskusji.
+              I am a middle-aged ISTP-A (Virtuoso) introvert who combines a passion for music with a fascination for AI
+              tools. I work as a therapist and explore generative audio and workflow automation in my free time. My
+              approach is practical and analytical — I prefer a working prototype to long discussions.
             </p>
             <p className="text-muted-foreground leading-relaxed mt-4">
-              Ten projekt sprawdza, czy powtarzalny pipeline może przekształcić źródłowe audio w gotowe assety przy
-              użyciu kodu i automatyzacji. Odpowiedź: tak — kod jest open source.
+              This project explores whether a repeatable pipeline can turn source audio into ready-to-use assets with
+              code and automation. The answer: yes — the code is open source.
             </p>
           </Card>
 

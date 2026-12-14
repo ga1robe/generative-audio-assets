@@ -11,8 +11,8 @@ export function Footer() {
               <span className="text-lg font-semibold">AudioGen</span>
             </div>
             <p className="text-sm text-muted-foreground leading-relaxed max-w-md">
-              Generatywne assety audio, otwarty pipeline i automatyzacja workflow. Demucs, LMMS i Astrofox — od separacji
-              audio do gotowej wizualizacji.
+              Generative audio assets, an open pipeline, and workflow automation. Demucs, LMMS, and Astrofox — from audio
+              separation to finished visualization.
             </p>
             <div className="flex items-center gap-4 mt-6">
               <a href="#order" className="text-muted-foreground hover:text-foreground transition-colors" aria-label="Email">
@@ -31,21 +31,21 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-semibold text-foreground mb-4">Sekcje</h3>
+            <h3 className="font-semibold text-foreground mb-4">Sections</h3>
             <ul className="space-y-3 text-sm">
               <li>
                 <a href="#assets" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Assety audio
+                  Audio Assets
                 </a>
               </li>
               <li>
                 <a href="#benefits" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Oferta
+                  Benefits
                 </a>
               </li>
               <li>
                 <a href="#packages" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Pakiety
+                  Packages
                 </a>
               </li>
               <li>
@@ -55,14 +55,14 @@ export function Footer() {
               </li>
               <li>
                 <a href="#integrations" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Integracje
+                  Integrations
                 </a>
               </li>
             </ul>
           </div>
 
           <div>
-            <h3 className="font-semibold text-foreground mb-4">Zasoby</h3>
+            <h3 className="font-semibold text-foreground mb-4">Resources</h3>
             <ul className="space-y-3 text-sm">
               <li>
                 <a
@@ -71,22 +71,22 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="text-muted-foreground hover:text-foreground transition-colors"
                 >
-                  Kod na GitHub
+                  Code on GitHub
                 </a>
               </li>
               <li>
                 <a href="#about" className="text-muted-foreground hover:text-foreground transition-colors">
-                  O mnie
+                  About
                 </a>
               </li>
               <li>
                 <a href="#project-info" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Kod i licencje
+                  Code and Licensing
                 </a>
               </li>
               <li>
                 <a href="#order" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Kontakt
+                  Contact
                 </a>
               </li>
             </ul>
@@ -95,7 +95,7 @@ export function Footer() {
 
         <div className="mt-12 pt-8 border-t border-border">
           <p className="text-center text-sm text-muted-foreground">
-            &copy; 2026 AudioGen &mdash; generatywne assety audio. Open source na GitHub.
+            &copy; 2026 AudioGen &mdash; generative audio assets. Open source on GitHub.
           </p>
         </div>
       </div>

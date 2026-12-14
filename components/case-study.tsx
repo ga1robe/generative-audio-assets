@@ -7,19 +7,19 @@ export function CaseStudy() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center mb-16">
           <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl text-balance">
-            Case study: Prototyp gry RPG
+            Case Study: RPG Game Prototype
           </h2>
-          <p className="mt-4 text-lg text-muted-foreground">Jak pipeline dostarczyl kompletne audio dla indie game studio</p>
+          <p className="mt-4 text-lg text-muted-foreground">How the pipeline delivered complete audio for an indie game studio</p>
         </div>
 
         <div className="mx-auto max-w-4xl">
           <Card className="bg-card p-8 lg:p-12">
             <div className="mb-8">
-              <h3 className="text-xl font-semibold text-card-foreground mb-4">Projekt: Fantasy RPG "Shadow Realm"</h3>
+              <h3 className="text-xl font-semibold text-card-foreground mb-4">Project: Fantasy RPG "Shadow Realm"</h3>
               <p className="text-muted-foreground leading-relaxed">
-                Studio indie potrzebowało szybkiego wdrożenia audio dla prototypu gry. Pipeline dostarczył trzy sceny
-                muzyczne (Explorer, Battle, Ambient) jako pętle dłuższe niż 150 sekund, z separacją stemów w Demucs,
-                produkcją w LMMS i wizualizacją w Astrofox.
+                An indie studio needed a fast audio implementation for a game prototype. The pipeline delivered three
+                musical scenes (Explorer, Battle, Ambient) as loops longer than 150 seconds, with stem separation in
+                Demucs, production in LMMS, and visualization in Astrofox.
               </p>
             </div>
 
@@ -29,8 +29,8 @@ export function CaseStudy() {
                   <Layers className="h-5 w-5" />
                 </div>
                 <div>
-                  <div className="font-semibold text-card-foreground">Assety</div>
-                  <div className="text-sm text-muted-foreground">3 sceny + MIDI + grafiki</div>
+                  <div className="font-semibold text-card-foreground">Assets</div>
+                  <div className="text-sm text-muted-foreground">3 scenes + MIDI + graphics</div>
                 </div>
               </div>
 
@@ -49,16 +49,16 @@ export function CaseStudy() {
                   <Clock className="h-5 w-5" />
                 </div>
                 <div>
-                  <div className="font-semibold text-card-foreground">Czas</div>
-                  <div className="text-sm text-muted-foreground">Oszczędzono 2 tygodnie</div>
+                  <div className="font-semibold text-card-foreground">Time</div>
+                  <div className="text-sm text-muted-foreground">2 weeks saved</div>
                 </div>
               </div>
             </div>
 
             <div className="border-t border-border pt-6">
               <p className="text-sm text-muted-foreground italic">
-                "Dzięki gotowym assetom i automatyzacji mogliśmy skupić się na gameplayu. Integracja zajęła zaledwie
-                kilka godzin, a jakość audio przekroczyła nasze oczekiwania."
+                "The ready-to-use assets and automation let us focus on gameplay. Integration took just a few hours,
+                and the audio quality exceeded our expectations."
                 <span className="block mt-2 not-italic font-medium text-card-foreground">
                   — Michał K., Lead Developer
                 </span>

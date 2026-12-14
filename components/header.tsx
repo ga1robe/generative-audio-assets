@@ -13,22 +13,22 @@ export function Header() {
 
           <nav className="hidden md:flex items-center gap-8">
             <a href="#assets" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-              Assety
+              Assets
             </a>
             <a href="#benefits" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-              Oferta
+              Benefits
             </a>
             <a href="#packages" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-              Pakiety
+              Packages
             </a>
             <a href="#technology" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
               Pipeline
             </a>
             <a href="#integrations" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-              Integracje
+              Integrations
             </a>
             <a href="#about" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-              O mnie
+              About
             </a>
           </nav>
 
@@ -45,7 +45,7 @@ export function Header() {
             </a>
             <a href="#order">
               <Button size="sm" className="bg-accent text-accent-foreground hover:bg-accent/90">
-                Kontakt
+                Contact
               </Button>
             </a>
             <Button variant="ghost" size="icon" className="md:hidden">

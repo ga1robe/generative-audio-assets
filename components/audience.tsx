@@ -3,23 +3,23 @@ import { Gamepad2, Video, Megaphone, Smartphone } from "lucide-react"
 const audiences = [
   {
     icon: Gamepad2,
-    title: "Twórcy gier indie",
-    description: "Szybko integrowalne assety do prototypów i produkcji",
+    title: "Indie Game Creators",
+    description: "Easy-to-integrate assets for prototypes and production",
   },
   {
     icon: Video,
-    title: "Producenci wideo",
-    description: "Profesjonalne podkłady muzyczne dla treści wideo",
+    title: "Video Producers",
+    description: "Professional soundtracks for video content",
   },
   {
     icon: Megaphone,
-    title: "Twórcy reklam",
-    description: "Dynamiczne ścieżki audio dla kampanii reklamowych",
+    title: "Advertising Creators",
+    description: "Dynamic audio tracks for advertising campaigns",
   },
   {
     icon: Smartphone,
-    title: "Deweloperzy aplikacji",
-    description: "Audio dla aplikacji interaktywnych i mobilnych",
+    title: "App Developers",
+    description: "Audio for interactive and mobile applications",
   },
 ]
 
@@ -28,8 +28,8 @@ export function Audience() {
     <section className="py-20 lg:py-32">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center mb-16">
-          <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl text-balance">Dla kogo</h2>
-          <p className="mt-4 text-lg text-muted-foreground">Rozwiązania dostosowane do różnych branż kreatywnych</p>
+          <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl text-balance">Who It's For</h2>
+          <p className="mt-4 text-lg text-muted-foreground">Solutions for a range of creative industries</p>
         </div>
 
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">

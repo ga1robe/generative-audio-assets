@@ -2,34 +2,34 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 
 const faqs = [
   {
-    question: "Czy projekt jest open source?",
+    question: "Is the project open source?",
     answer:
-      "Tak. Kod źródłowy, skrypty i konfiguracja pipeline są dostępne na GitHubie na licencji MIT. Licencja kodu nie obejmuje audio, MIDI, grafik, wideo ani innych materiałów kreatywnych.",
+      "Yes. The source code, scripts, and pipeline configuration are available on GitHub under the MIT license. The code license does not cover audio, MIDI, graphics, video, or other creative materials.",
   },
   {
-    question: "W jakich formatach dostarczane sa pliki?",
+    question: "Which file formats are included?",
     answer:
-      "Demo: MP3. Standard: MP3/WAV. Pro: MP3/WAV + MP4, a projekt LMMS jest opcjonalny.",
+      "Demo: MP3. Standard: MP3/WAV. Pro: MP3/WAV + MP4, with an optional LMMS project.",
   },
   {
-    question: "Jak działa pipeline audio?",
+    question: "How does the audio pipeline work?",
     answer:
-      "Demucs rozdziela audio na stemsy. Analysis może tworzyć transkrypcje wokali w formatach .txt, .json i .srt, a opcjonalnie obrazy spektrogramów dla każdego stema. Basic Pitch konwertuje melodię na MIDI, LMMS służy do produkcji, a Astrofox tworzy wizualizacje w pakiecie Pro.",
+      "Demucs separates audio into stems. Analysis can create vocal transcripts in .txt, .json, and .srt formats, and optionally create spectrogram images for each stem. Basic Pitch converts melodies to MIDI, LMMS is used for production, and Astrofox creates visualizations in the Pro package.",
   },
   {
-    question: "Czym są pętle audio i typy scen?",
+    question: "What are audio loops and scene types?",
     answer:
-      "Każdy asset to pętla audio dłuższa niż 150 sekund, przygotowana do ponownego odtwarzania. Trzy typy scen: Explorer (eksploracja, spokojne tempo), Battle (walka, dynamiczne), Ambient (otoczenie, atmosferyczne).",
+      "Each asset is an audio loop longer than 150 seconds, prepared for repeat playback. The three scene types are Explorer (exploration, calm pacing), Battle (combat, dynamic), and Ambient (environment, atmospheric).",
   },
   {
-    question: "Jak dzialaja integracje Notion / Google Sheets / Discord?",
+    question: "How do the Notion / Google Sheets / Discord integrations work?",
     answer:
-      "To rozważane, opcjonalne integracje. Notion może przechowywać dokumentację, Google Sheets śledzić assety, a Discord wysyłać powiadomienia przez webhook. Wspólnym rekordem danych może być manifest.json.",
+      "These integrations are optional and under consideration. Notion can store documentation, Google Sheets can track assets, and Discord can send notifications through a webhook. The shared data record can be manifest.json.",
   },
   {
-    question: "Czy moge uzyc assetow komercyjnie?",
+    question: "Can I use the assets commercially?",
     answer:
-      "Warunki komercyjne określa licencja wybranego pakietu. Assetów nie można odsprzedawać jako samodzielnych produktów ani redystrybuować jako paczki. Licencja MIT dotyczy kodu i skryptów.",
+      "Commercial terms are defined by the license for the selected package. Assets may not be resold as standalone products or redistributed as an asset pack. The MIT license applies to the code and scripts.",
   },
 ]
 
@@ -39,9 +39,9 @@ export function FAQ() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center mb-16">
           <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl text-balance">
-            Najczęściej zadawane pytania
+            Frequently Asked Questions
           </h2>
-          <p className="mt-4 text-lg text-muted-foreground">Znajdź odpowiedzi na popularne pytania</p>
+          <p className="mt-4 text-lg text-muted-foreground">Find answers to common questions</p>
         </div>
 
         <div className="mx-auto max-w-3xl">
