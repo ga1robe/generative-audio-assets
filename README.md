@@ -30,6 +30,26 @@ The production pipeline runs Demucs, Analysis, Basic Pitch, and LMMS in order, f
 
 ---
 
+## Ready-made packs vs custom packages
+
+**Ready-made packs (itch.io):** finished Explorer / Ambient / Battle loops by
+The Silent Architect of Sound, instant download, from $1:
+https://ga1robe.itch.io/
+
+**Custom packages (this site):** scenes generated and prepared for your
+project — MP3/WAV, MIDI, graphics, optional LMMS project and automation
+script (Standard 399 PLN, Pro 799 PLN).
+
+Public examples of the workflow are also on SoundCloud:
+https://soundcloud.com/aleksander-22
+
+The toolkit behind both is open source on GitHub:
+https://github.com/ga1robe/audio-automation-toolkit
+
+Earlier itch.io packs were produced with Spleeter (5 stems). The current
+pipeline uses Demucs (6 stems); historical packs keep their original
+description until they are regenerated.
+
 ## Audio Assets
 
 Each asset is a generated audio loop longer than 150 seconds and prepared for reuse in interactive projects. The available scene types are:
