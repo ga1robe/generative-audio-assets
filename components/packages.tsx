@@ -48,7 +48,7 @@ export function Packages() {
           <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl text-balance">
             Example Packages
           </h2>
-          <p className="mt-4 text-lg text-muted-foreground">Choose a package that fits your needs</p>
+          <p className="mt-4 text-lg text-muted-foreground">Custom packages prepared for your project — ready-made packs are available separately on itch.io</p>
         </div>
 
         <div className="grid gap-8 lg:grid-cols-3">
@@ -91,6 +91,26 @@ export function Packages() {
               </Button>
             </Card>
           ))}
+        </div>
+        <div className="mx-auto mt-12 max-w-3xl text-center text-sm text-muted-foreground space-y-3">
+          <p>
+            <strong className="text-foreground">Ready-made packs:</strong> finished Explorer / Ambient / Battle
+            loops by The Silent Architect of Sound, instant download from $1 on{" "}
+            <a className="underline underline-offset-4" href="https://ga1robe.itch.io/">itch.io</a>.{" "}
+            <strong className="text-foreground">Custom packages above</strong> are generated and prepared for
+            your project.
+          </p>
+          <p>
+            Public examples:{" "}
+            <a className="underline underline-offset-4" href="https://soundcloud.com/aleksander-22">SoundCloud</a>
+            {" · "}Open-source toolkit:{" "}
+            <a className="underline underline-offset-4" href="https://github.com/ga1robe/audio-automation-toolkit">
+              audio-automation-toolkit
+            </a>
+          </p>
+          <p>
+            Earlier itch.io packs used Spleeter (5 stems); the current pipeline uses Demucs (6 stems).
+          </p>
         </div>
       </div>
     </section>
